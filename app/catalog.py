@@ -118,6 +118,17 @@ def fit_of(q: str, r):
     qt, form_hint = query_tokens(q)
     return _fit(qt, form_hint, r)
 
+def other_strength(r):
+    """True when a current brand with the same first name word has the same salts at a different strength ('Amlong' 5 mg vs 'Amlong 10')."""
+    nt = toks_of(r["name"]); mine = json.loads(r["salts"])
+    if not nt: return False
+    names = sorted(n for n, _ in mine)
+    for s in db().execute("select salts from brand where name like ? and discontinued = 0 and id != ? limit 300", (nt[0] + "%", r["id"])):
+        o = json.loads(s["salts"])
+        if sorted(n for n, _ in o) == names and sorted(o) != sorted(mine):
+            return True
+    return False
+
 def plain_sibling(r):
     """Another current brand with the same first name word and the same salts and strengths, as a plain tablet/capsule."""
     nt = toks_of(r["name"])

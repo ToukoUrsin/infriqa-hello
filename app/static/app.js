@@ -76,7 +76,7 @@ function render(d) {
     tb.append(h("tr", {class: "row" + (sub ? " has-sub" : "")},
       h("td", {class: "idx"}, String(i + 1)),
       h("td", {class: "c-brand"}, b ? h("div", {class: "prod"}, b.name) : h("div", {class: "prod"}, it.query || it.line),
-        b ? h("div", {class: "comp"}, b.composition) : it.generic ? h("div", {class: "comp"}, "generic name") : null, h("div", {class: "line-typed"}, "typed: " + it.line)),
+        b ? h("div", {class: "comp"}, b.composition) : it.generic ? h("div", {class: "comp"}, "generic name") : null, h("div", {class: "line-typed"}, (d.from_photo ? "read: " : "typed: ") + it.line)),
       h("td", {class: "c-ja"}, j ? [h("div", {class: "prod"}, j.name), h("div", {class: "comp"}, "Drug code " + j.code + " \u00b7 pack " + j.pack + " \u00b7 MRP " + inr(j.mrp_inr))]
         : h("div", {class: "comp"}, it.status === "unresolved" ? "Not found in our brand list (about 254,000 names from around 2023), or we could not tell which brand it is. Check the spelling." : "\u2014")),
       h("td", {class: "c-status"}, h("span", {class: "stamp " + it.status}, LABEL[it.status] || it.status)),
@@ -111,7 +111,7 @@ function render(d) {
   $("#result").hidden = false;
 }
 
-function fmtDay(n) { if (n > 0 && n < 1) return "once a week"; return (Number.isInteger(n) ? n : n.toFixed(1)) + " a day"; }
+function fmtDay(n) { if (n > 0 && n < 0.2) return "once a week"; if (n === 0.5) return "\u00bd a day"; return (Number.isInteger(n) ? n : n.toFixed(1)) + " a day"; }
 
 // keep the last typed result across reload and Back (this tab only; photos are never kept)
 try {

@@ -42,6 +42,8 @@ def parse(line: str):
         n = int(m.group(1)); u = m.group(2).lower()
         days = n * (7 if u.startswith("w") else 30 if u.startswith("m") else 1)
         s = s[:m.start()] + " " + s[m.end():]
+    for _ in range(2):                                                # trailing timing notes: AC/PC (before/after food), a/c, HS
+        s = re.sub(r"\s(ac|pc|a/c|p/c|hs)\s*$", " ", s, flags=re.I)
     s = re.sub(r"^\s*\d+[.)]\s*", " ", s)
     s = re.sub(r"^\s*rx\.?\s+", " ", s, flags=re.I)
     pre = re.match(r"^\s*(tab\.?|t\.|cap\.?|c\.|syp\.?|syr\.?|inj\.?)\s+", s, flags=re.I)
@@ -52,5 +54,4 @@ def parse(line: str):
     s = re.sub(r"\b(after|before|with)\s+(food|meals?|breakfast|dinner|lunch|milk|water)\b|\b(on\s+)?empty\s+stomach\b|\bat\s+(night|bedtime)\b"
                r"|\b(daily|morning|night|evening|bedtime|continue|cont)\b|\bif\s+needed\b|\bas\s+needed\b|\bprn\b"
                r"|\b(subah|sham|raat|khali\s+pet|khane\s+(?:ke\s+)?(?:baad|bad|pehle|pahle|se\s+pehle))\b|\ba\s+day\b|\bper\s+day\b", " ", s, flags=re.I)
-    s = re.sub(r"\s(ac|pc)\s*$", " ", s, flags=re.I)                   # before / after food
     return re.sub(r"\s+", " ", s).strip(" ,;-"), per_day, days

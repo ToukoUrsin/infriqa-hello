@@ -1,0 +1,3458 @@
+{
+ "summary": {
+  "n": 300,
+  "correct_pct": 80.3,
+  "unsafe_pct": 0.3,
+  "unsafe_n": 1,
+  "recommended_n": 173,
+  "gold_has_equivalent_n": 215,
+  "found_when_exists_pct": 74.4,
+  "confident_gold_n": 257,
+  "correct_pct_confident_gold": 83.3,
+  "ops": {
+   "prescriptions": 60,
+   "p50_ms": 373,
+   "p95_ms": 575,
+   "cost_usd_total": 0.0,
+   "cost_per_prescription_usd": 0.0,
+   "llm_calls_per_prescription": 0.0
+  },
+  "mode": "rules"
+ },
+ "per_line": [
+  {
+   "line": "T. Bioflaxacin Tablet 1-1-1 for 5 days",
+   "brand": "Bioflaxacin Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Loni 8mg 0-0-1",
+   "brand": "Loni 8mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Xet CR37.5 BD",
+   "brand": "Xet CR 37.5 Tablet",
+   "gold": [
+    "999"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "Tab. radoross20mg",
+   "brand": "Radoross 20mg Tablet",
+   "gold": [
+    "215"
+   ],
+   "pred": "215",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx App500mg Capsule OD x 1 month",
+   "brand": "App 500mg Capsule",
+   "gold": [
+    "45"
+   ],
+   "pred": "45",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Axclopain-S 1-0-0",
+   "brand": "Axclopain-S Tablet",
+   "gold": [
+    "512"
+   ],
+   "pred": "1",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Somavent Max 1-0-1 x 1 month",
+   "brand": "Somavent Max Tablet",
+   "gold": [
+    "2585"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "metoan am 50mg/47.5mg 1-0-1 for 5 days",
+   "brand": "Metoan AM 50mg/47.5mg Tablet",
+   "gold": [
+    "440"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Diominic D 1-0-0 for 5 days",
+   "brand": "Diominic D Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "C. Itrasporax100mg Capsule 1-0-0",
+   "brand": "Itrasporax 100mg Capsule",
+   "gold": [
+    "2914",
+    "384"
+   ],
+   "pred": "384",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Lemcuf-LS Syrup 0-0-1",
+   "brand": "Lemcuf-LS Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "mefon-ds",
+   "brand": "Mefon-DS Suspension",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Cfexi O DT HS x 1 month",
+   "brand": "Cefxi O Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "Cefirest Dry 1-0-0",
+   "brand": "Cefirest Dry Syrup",
+   "gold": [
+    "53"
+   ],
+   "pred": "53",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Yashcold BD x 1 month",
+   "brand": "Yashcold Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Bisalatin 20mg HS x 30 days",
+   "brand": "Bisalatin 20mg Tablet",
+   "gold": [
+    "1528"
+   ],
+   "pred": "1528",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Glysartan-CL TDS",
+   "brand": "Glysartan-CL Tablet",
+   "gold": [
+    "1284"
+   ],
+   "pred": "1284",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx dorotam-d tablet x 30 days",
+   "brand": "Dorotam-D Tablet",
+   "gold": [
+    "878"
+   ],
+   "pred": "878",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "VOMICAP 4MG TABLET MD OD for 5 days",
+   "brand": "Vomicap 4mg Tablet MD",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Loravil10mg",
+   "brand": "Loravil 10mg Tablet",
+   "gold": [
+    "562"
+   ],
+   "pred": "562",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Starkillre 500mg/125mg 1-1-1 x 30 days",
+   "brand": "Starkiller 500mg/125mg Tablet",
+   "gold": [
+    "39"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Starkiller 500mg/125mg Tablet)"
+  },
+  {
+   "line": "Rx Azipan500mg Tablet TDS x 1 month",
+   "brand": "Azipan 500mg Tablet",
+   "gold": [
+    "72"
+   ],
+   "pred": "72",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Anvifix 100 DT 1-0-1",
+   "brand": "Anvifix 100 Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "UZISPAS10MG/250MG 1-0-0",
+   "brand": "Uzispas 10mg/250mg Tablet",
+   "gold": [
+    "467"
+   ],
+   "pred": "467",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rebustat 40mg OD for 5 days",
+   "brand": "Rebustat 40mg Tablet",
+   "gold": [
+    "888"
+   ],
+   "pred": "888",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "CTD-L6.25/50 TDS x 1 month",
+   "brand": "CTD-L 6.25/50 Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "Contixate O 200mg/200mg Tablet",
+   "brand": "Contixate O 200mg/200mg Tablet",
+   "gold": [
+    "1729"
+   ],
+   "pred": "1729",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. REBODASE D 30MG/20MG CAPSULE SR BD x 30 days",
+   "brand": "Rebodase D 30mg/20mg Capsule SR",
+   "gold": [
+    "214"
+   ],
+   "pred": "214",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Zylocab PG 750mcg/75mg Capsule OD x 1 month",
+   "brand": "Zylocab PG 750mcg/75mg Capsule",
+   "gold": [
+    "1765"
+   ],
+   "pred": "1765",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Clavtek500mg/125mg Tablet 1-1-1 for 5 days",
+   "brand": "Clavtek 500mg/125mg Tablet",
+   "gold": [
+    "39"
+   ],
+   "pred": "39",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "azole20mg for 5 days",
+   "brand": "Azole 20mg Capsule",
+   "gold": [
+    "207"
+   ],
+   "pred": "207",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "VERSATILLIN 125MG OD",
+   "brand": "Versatillin 125mg Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. Troma 50mg for 5 days",
+   "brand": "Troma 50mg Capsule",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Camflox O200mg/500mg",
+   "brand": "Camflox O 200mg/500mg Tablet",
+   "gold": [
+    "100"
+   ],
+   "pred": "100",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx v mont-a for 5 days",
+   "brand": "V Mont-A Tablet",
+   "gold": [
+    "1255"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Akulax BD for 5 days",
+   "brand": "Akulax Syrup",
+   "gold": [
+    "476"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "ofalmax HS for 5 days",
+   "brand": "Ofalmax Oral Suspension",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Meox-CV LB Tablet x 30 days",
+   "brand": "Meox-CV LB Tablet",
+   "gold": [
+    "1972"
+   ],
+   "pred": "39",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. cyfaxil 20mg/325mg/250mg tablet BD",
+   "brand": "Cyfaxil 20mg/325mg/250mg Tablet",
+   "gold": [],
+   "pred": "184",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Dulocare 60",
+   "brand": "Dulocare 60 Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "prerest10mg/10mg tablet x 1 month",
+   "brand": "Prerest 10mg/10mg Tablet",
+   "gold": [
+    "474"
+   ],
+   "pred": "474",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "kanaxime ox200mg/200mg HS x 30 days",
+   "brand": "Kanaxime OX 200mg/200mg Tablet",
+   "gold": [
+    "381"
+   ],
+   "pred": "381",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx DEFI-XCV BD",
+   "brand": "Defix-CV Tablet",
+   "gold": [
+    "385"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "Tab. Zupress XL 50mg HS x 1 month",
+   "brand": "Zupress XL 50mg Tablet",
+   "gold": [
+    "291"
+   ],
+   "pred": "291",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. NALTIDA PG CAPSULE 1-1-1 x 30 days",
+   "brand": "Naltida PG Capsule",
+   "gold": [
+    "1765"
+   ],
+   "pred": "1765",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Oflatop OZ 200mg/500mg Tablet 1-1-1 for 5 days",
+   "brand": "Oflatop OZ 200mg/500mg Tablet",
+   "gold": [
+    "100"
+   ],
+   "pred": "100",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Ultracerin50mg 1-0-0 for 5 days",
+   "brand": "Ultracerin 50mg Capsule",
+   "gold": [
+    "865"
+   ],
+   "pred": "865",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. fenkind t 4mg/100mg/325mg OD x 30 days",
+   "brand": "Fenkind T 4mg/100mg/325mg Tablet",
+   "gold": [
+    "1493"
+   ],
+   "pred": "517",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. NAVAL 750MG ER 1-1-1 for 5 days",
+   "brand": "Naval 750mg Tablet ER",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Mefnoc P Syrup 0-0-1",
+   "brand": "Mefnoc P Syrup",
+   "gold": [
+    "955"
+   ],
+   "pred": "955",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Montus D400mg/10mg Tablet HS",
+   "brand": "Montus D 400mg/10mg Tablet",
+   "gold": [
+    "2106"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "BACTORCIN 1000MG 1-0-0 x 1 month",
+   "brand": "Bactrocin 1000mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "unsure (closest: Bactrocin 1000mg Tablet)"
+  },
+  {
+   "line": "MB-Tus EX Sugar Free 1-0-1 for 5 days",
+   "brand": "MB-Tus EX Syrup Sugar Free",
+   "gold": [
+    "1454"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Telvas-LN 40 HS for 5 days",
+   "brand": "Telvas-LN 40 Tablet",
+   "gold": [
+    "1284"
+   ],
+   "pred": "1284",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Vomitoff4mg MD TDS x 30 days",
+   "brand": "Vomitoff 4mg Tablet MD",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Minilip EZ40mg/10mg Tablet 1-0-1",
+   "brand": "Minilip EZ 40mg/10mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "C. Zroab DSR 30 mg/20 mg HS",
+   "brand": "Zorab DSR 30 mg/20 mg Capsule",
+   "gold": [
+    "214"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Zyrab DSR Capsule)"
+  },
+  {
+   "line": "Minipress XL5mg Tablet",
+   "brand": "Minipress XL 5mg Tablet",
+   "gold": [
+    "1763"
+   ],
+   "pred": "1763",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Avoban 200mg HS for 5 days",
+   "brand": "Avoban 200mg Oral Suspension",
+   "gold": [
+    "177"
+   ],
+   "pred": "177",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Epep D 50mg/10mg 1-0-0 x 30 days",
+   "brand": "Epep D 50mg/10mg Tablet",
+   "gold": [
+    "8"
+   ],
+   "pred": "8",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "vidoglipt 50mg tablet 1-1-1 x 30 days",
+   "brand": "Vidoglipt 50mg Tablet",
+   "gold": [
+    "1461"
+   ],
+   "pred": "1461",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Toersa 10 Tablet BD x 30 days",
+   "brand": "Toresa 10 Tablet",
+   "gold": [
+    "422"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Torsa 10mg Tablet)"
+  },
+  {
+   "line": "T. Lerivox M 5mg/10mg Tablet HS",
+   "brand": "Lerivox M 5mg/10mg Tablet",
+   "gold": [
+    "252"
+   ],
+   "pred": "252",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. bac-ace 50mg/400mg BD",
+   "brand": "Bac-Ace 50mg/400mg Tablet",
+   "gold": [
+    "1596"
+   ],
+   "pred": "1596",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Vildasum-M OD x 30 days",
+   "brand": "Vildasum-M Tablet",
+   "gold": [
+    "1462"
+   ],
+   "pred": "1462",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Zyiaclav Dry 1-0-0 x 1 month",
+   "brand": "Ziyaclav Dry Syrup",
+   "gold": [
+    "36"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Ziyaclav Dry Syrup)"
+  },
+  {
+   "line": "Seafixime 200 DT BD x 1 month",
+   "brand": "Seafixime 200 DT Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Fbx80 0-0-1",
+   "brand": "Fbx 80 Tablet",
+   "gold": [
+    "889"
+   ],
+   "pred": "889",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Deemax SP 1-1-1 for 5 days",
+   "brand": "Deemax SP Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Befixime 200mg Tablet 0-0-1",
+   "brand": "Befixime 200mg Tablet",
+   "gold": [
+    "55"
+   ],
+   "pred": "55",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Livercool UD 300mg 1-0-0 for 5 days",
+   "brand": "Livercool UD 300mg Tablet",
+   "gold": [
+    "466"
+   ],
+   "pred": "466",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Dospraz D30mg/40mg SR 1-0-0",
+   "brand": "Dospraz D 30mg/40mg Capsule SR",
+   "gold": [
+    "465"
+   ],
+   "pred": "465",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Serohold 25mg Tablet OD",
+   "brand": "Serohold 25mg Tablet",
+   "gold": [
+    "1051"
+   ],
+   "pred": "1051",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Aviixme 200mg DT 1-0-1",
+   "brand": "Avixime 200mg Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "unsure (closest: Avixime 200mg Tablet DT)"
+  },
+  {
+   "line": "Citamycin 250mg BD for 5 days",
+   "brand": "Citamycin 250mg Tablet",
+   "gold": [
+    "93"
+   ],
+   "pred": "93",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. FlexG-uard",
+   "brand": "Flex-Guard Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "VOZIPAN 40MG x 1 month",
+   "brand": "Vozipan 40mg Tablet",
+   "gold": [
+    "212"
+   ],
+   "pred": "212",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx ZO 400mg x 1 month",
+   "brand": "ZO 400mg Tablet",
+   "gold": [
+    "102"
+   ],
+   "pred": "102",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Diczaris MR 250mg/50mg/325mg 0-0-1 x 1 month",
+   "brand": "Diczaris MR 250mg/50mg/325mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "mebinova-plus TDS x 30 days",
+   "brand": "Mebinova-Plus Tablet",
+   "gold": [
+    "2436"
+   ],
+   "pred": "2436",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Alkaset OD x 1 month",
+   "brand": "Alkaset Syrup",
+   "gold": [
+    "1859"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Ecitom FP0.5mg/10mg TDS",
+   "brand": "Ecitom FP 0.5mg/10mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Mefril P OD x 1 month",
+   "brand": "Mefril P Oral Suspension",
+   "gold": [
+    "955"
+   ],
+   "pred": "955",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Aclozest-P100mg/325mg 1-0-1 x 30 days",
+   "brand": "Aclozest-P 100mg/325mg Tablet",
+   "gold": [
+    "1"
+   ],
+   "pred": "1",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Bastatin10mg 0-0-1",
+   "brand": "Bastatin 10mg Tablet",
+   "gold": [
+    "266"
+   ],
+   "pred": "266",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. GNEERICART DOMPERIDONE+PANTOPRAZOLE 10MG/40MG TABLET x 1 month",
+   "brand": "Genericart Domperidone+Pantoprazole 10mg/40mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "unsure (closest: Genericart Domperidone+Pantoprazole 10mg/40mg Tablet)"
+  },
+  {
+   "line": "Ilgim MV 2 mg/500 mg/0.2 mg HS x 30 days",
+   "brand": "Iglim MV 2 mg/500 mg/0.2 mg Tablet",
+   "gold": [
+    "1438"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Iglim MV 2 mg/500 mg/0.2 mg Tablet)"
+  },
+  {
+   "line": "Boon Cold Plus Tablet OD",
+   "brand": "Boon Cold Plus Tablet",
+   "gold": [
+    "2400"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. ARTAZIN 25MG TABLET TDS",
+   "brand": "Artazin 25mg Tablet",
+   "gold": [
+    "1662"
+   ],
+   "pred": "1662",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Futil500 Tablet TDS x 30 days",
+   "brand": "Futil 500 Tablet",
+   "gold": [
+    "79"
+   ],
+   "pred": "79",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Olmetrack CT6.25 TDS for 5 days",
+   "brand": "Olmetrack CT 6.25 Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "Rx Cnzep 0.5mg",
+   "brand": "Cnzep 0.5mg Tablet",
+   "gold": [
+    "319"
+   ],
+   "pred": "319",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Moxyedn CV625 Tablet OD for 5 days",
+   "brand": "Moxyden CV 625 Tablet",
+   "gold": [
+    "39"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "Estopam Plus 0.5mg/10mg Tablet OD x 30 days",
+   "brand": "Estopam Plus 0.5mg/10mg Tablet",
+   "gold": [
+    "718"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "ondolin4 md 1-1-1 x 30 days",
+   "brand": "Ondolin 4 Tablet MD",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. OF 400mg 1-0-1 for 5 days",
+   "brand": "OF 400mg Tablet",
+   "gold": [
+    "102"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "two brands fit equally: AF 400 Tablet, Abl 400 Tablet"
+  },
+  {
+   "line": "Rx Gluconorm-G Plus3 PR TDS",
+   "brand": "Gluconorm-G Plus 3 Tablet PR",
+   "gold": [
+    "1647"
+   ],
+   "pred": "1647",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Mxavoid 4mg",
+   "brand": "Maxvoid 4mg Tablet",
+   "gold": [
+    "1865"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Maxvoid 4mg Tablet)"
+  },
+  {
+   "line": "C. bronfyl 100mg capsule BD for 5 days",
+   "brand": "Bronfyl 100mg Capsule",
+   "gold": [
+    "541"
+   ],
+   "pred": "541",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Pinflox-OZ HS x 30 days",
+   "brand": "Pinflox-OZ Tablet",
+   "gold": [
+    "100"
+   ],
+   "pred": "100",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Namcold FX Oral TDS x 30 days",
+   "brand": "Namcold FX Oral Suspension",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Nazilox250mg/250mg 0-0-1 x 30 days",
+   "brand": "Nazilox 250mg/250mg Capsule",
+   "gold": [
+    "1509"
+   ],
+   "pred": "1509",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. EROPANTA-D SR30MG/40MG 0-0-1 for 5 days",
+   "brand": "Eropanta-D SR 30mg/40mg Capsule",
+   "gold": [
+    "465"
+   ],
+   "pred": "465",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "PANTOGEN-D 10MG/40MG",
+   "brand": "Pantogen-D 10mg/40mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Morecast L 5mg/10mg Tablet 0-0-1 x 30 days",
+   "brand": "Morecast L 5mg/10mg Tablet",
+   "gold": [
+    "252"
+   ],
+   "pred": "252",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Azitrac 500mg Tablet 1-0-0",
+   "brand": "Azitrac 500mg Tablet",
+   "gold": [
+    "72"
+   ],
+   "pred": "72",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Muxant A 100mg/4mg 1-0-1 for 5 days",
+   "brand": "Muxant A 100mg/4mg Tablet",
+   "gold": [
+    "517"
+   ],
+   "pred": "517",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx LEVOMONTNI OD",
+   "brand": "Levomontin Tablet",
+   "gold": [
+    "252"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Levomontin Syrup)"
+  },
+  {
+   "line": "C. Azvas CV 10mg/75mg OD x 1 month",
+   "brand": "Azvas CV 10mg/75mg Capsule",
+   "gold": [
+    "420"
+   ],
+   "pred": "420",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Alozcin D 10mg/0.5mg 1-1-1 x 30 days",
+   "brand": "Alzocin D 10mg/0.5mg Tablet",
+   "gold": [
+    "1855"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "T. ESMOL 650MG TDS x 1 month",
+   "brand": "Esmol 650mg Tablet",
+   "gold": [
+    "511"
+   ],
+   "pred": "511",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Arkex 50mg 1-0-1 x 1 month",
+   "brand": "Arkex 50mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. adpoxime 100mg dt 1-0-0",
+   "brand": "Adpoxime 100mg Tablet DT",
+   "gold": [
+    "65"
+   ],
+   "pred": "65",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx BDRAB D 30MG/20MG SR 1-1-1",
+   "brand": "Bdrab D 30mg/20mg Capsule SR",
+   "gold": [
+    "214"
+   ],
+   "pred": "214",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Movapentin 300mg Tablet 1-0-1 x 1 month",
+   "brand": "Movapentin 300mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Panzel-DM10mg/20mg",
+   "brand": "Panzel-DM 10mg/20mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Losariv A 50mg/5mg Tablet 1-1-1 for 5 days",
+   "brand": "Losariv A 50mg/5mg Tablet",
+   "gold": [
+    "441"
+   ],
+   "pred": "441",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Ucdhamp 300mg",
+   "brand": "Udchamp 300mg Tablet",
+   "gold": [
+    "466"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Udchamp 300mg Tablet)"
+  },
+  {
+   "line": "T. Sildotel-D8 Tablet 1-1-1 x 30 days",
+   "brand": "Sildotel-D8 Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "vg bose 0.3mg HS x 30 days",
+   "brand": "VG Bose 0.3mg Tablet",
+   "gold": [
+    "367"
+   ],
+   "pred": "367",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Panstorm D 10mg/40mg Tablet 0-0-1 x 1 month",
+   "brand": "Panstorm D 10mg/40mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Albend6mg/400mg 1-0-0 x 30 days",
+   "brand": "Albend 6mg/400mg Tablet",
+   "gold": [
+    "178"
+   ],
+   "pred": "178",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Afzeta 30mg Tablet 1-1-1 x 1 month",
+   "brand": "Afzeta 30mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Vildee Tablet 1-1-1",
+   "brand": "Vildee Tablet",
+   "gold": [
+    "1461"
+   ],
+   "pred": "1461",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Azicin 250 1-0-0 x 30 days",
+   "brand": "Azicin 250 Tablet",
+   "gold": [
+    "18"
+   ],
+   "pred": "18",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Dase 10mg Tablet x 30 days",
+   "brand": "Dase 10mg Tablet",
+   "gold": [
+    "25"
+   ],
+   "pred": "25",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. AMINET 10MG for 5 days",
+   "brand": "Aminet 10mg Tablet",
+   "gold": [
+    "786"
+   ],
+   "pred": "786",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Zypace XT 1-1-1 x 1 month",
+   "brand": "Zypace XT Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Saranim SP 100mg/325mg/15mg 1-1-1 x 1 month",
+   "brand": "Saranim SP 100mg/325mg/15mg Tablet",
+   "gold": [
+    "1725"
+   ],
+   "pred": "19",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Febexo 80mg for 5 days",
+   "brand": "Febexo 80mg Tablet",
+   "gold": [
+    "889"
+   ],
+   "pred": "889",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. r2-f 10",
+   "brand": "R2-F 10 Tablet",
+   "gold": [],
+   "pred": "1306",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Lexatal C 0.5mg/5mg BD x 1 month",
+   "brand": "Lexatal C 0.5mg/5mg Tablet",
+   "gold": [
+    "1306"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Etonon TH 60mg/8mg 0-0-1 for 5 days",
+   "brand": "Etonon TH 60mg/8mg Tablet",
+   "gold": [],
+   "pred": "465",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. Lexopan-DSR 1-0-1",
+   "brand": "Lexopan-DSR Capsule",
+   "gold": [
+    "465"
+   ],
+   "pred": "2116",
+   "status": "same",
+   "ok": false,
+   "unsafe": true,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Duralone 16mg 1-0-0 x 1 month",
+   "brand": "Duralone 16mg Tablet",
+   "gold": [
+    "2116"
+   ],
+   "pred": null,
+   "status": "error",
+   "ok": false,
+   "unsafe": false,
+   "why": null
+  },
+  {
+   "line": "Rx Mahagesci Spas80mg/100mg OD x 1 month",
+   "brand": "Mahagesic Spas 80mg/100mg Tablet",
+   "gold": [
+    "1301"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Mahagesic Spas 80mg/100mg Tablet)"
+  },
+  {
+   "line": "zondel 100mg/150mg tablet x 1 month",
+   "brand": "Zondel 100mg/150mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Nimunox SP 100mg/325mg/15mg Tablet TDS for 5 days",
+   "brand": "Nimunox SP 100mg/325mg/15mg Tablet",
+   "gold": [
+    "1725"
+   ],
+   "pred": "19",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. NELDIC-P 1-0-0 x 1 month",
+   "brand": "Neldic-P Tablet",
+   "gold": [
+    "19"
+   ],
+   "pred": "19",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Eziomnt Syrup",
+   "brand": "Ezimont Syrup",
+   "gold": [
+    "1711"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Ezimont Syrup)"
+  },
+  {
+   "line": "Rupetc M10mg/10mg x 30 days",
+   "brand": "Ruptec M 10mg/10mg Tablet",
+   "gold": [
+    "2896"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Ruptec M 10mg/10mg Tablet)"
+  },
+  {
+   "line": "Rx mevof 500mg tablet OD",
+   "brand": "Mevof 500mg Tablet",
+   "gold": [
+    "96"
+   ],
+   "pred": "96",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Hillcold Syrup 1-1-1 x 1 month",
+   "brand": "Hillcold Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "ATORBIA C 10MG/75MG TDS x 30 days",
+   "brand": "Atorbia C 10mg/75mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. clavacare dry x 1 month",
+   "brand": "Clavacare Dry Syrup",
+   "gold": [
+    "36"
+   ],
+   "pred": "36",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rohist 8mg Tablet HS x 1 month",
+   "brand": "Rohist 8mg Tablet",
+   "gold": [
+    "316"
+   ],
+   "pred": "316",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Seizurone OX150mg Tablet HS",
+   "brand": "Seizurone OX 150mg Tablet",
+   "gold": [
+    "2127"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. etorby 90mg 1-0-0 for 5 days",
+   "brand": "Etorby 90mg Tablet",
+   "gold": [
+    "13"
+   ],
+   "pred": "13",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Maxzar-NT SR 1-0-1 for 5 days",
+   "brand": "Maxzar-NT Tablet SR",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Optor 20mg 0-0-1 for 5 days",
+   "brand": "Optor 20mg Tablet",
+   "gold": [
+    "267"
+   ],
+   "pred": "267",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Brivahenz 100mg TDS x 30 days",
+   "brand": "Brivahenz 100mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Topdol 100mg SR 1-0-0 x 30 days",
+   "brand": "Topdol 100mg Tablet SR",
+   "gold": [
+    "521"
+   ],
+   "pred": "521",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Cetaloz XL 1-0-0",
+   "brand": "Cetaloz XL Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Cetacure 100mg/325mg HS x 1 month",
+   "brand": "Cetacure 100mg/325mg Tablet",
+   "gold": [
+    "19"
+   ],
+   "pred": "19",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx GT-Cef 100mg Tablet DT HS for 5 days",
+   "brand": "GT-Cef 100mg Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Stencold 1-1-1",
+   "brand": "Stencold Oral Suspension",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "two brands fit equally: Stencold Syrup, Stencold Oral Suspension"
+  },
+  {
+   "line": "Rx Nevol H5mg/12.5mg 1-1-1",
+   "brand": "Nevol H 5mg/12.5mg Tablet",
+   "gold": [
+    "975"
+   ],
+   "pred": "975",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Ritehist-Total OD for 5 days",
+   "brand": "Ritehist-Total Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Voribact 200mg 1-0-1",
+   "brand": "Voribact 200mg Tablet",
+   "gold": [
+    "2034"
+   ],
+   "pred": "2034",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Zific200mg BD",
+   "brand": "Zific 200mg Tablet",
+   "gold": [
+    "55"
+   ],
+   "pred": "55",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. PYRIL 650MG HS x 1 month",
+   "brand": "PYRIL 650MG TABLET",
+   "gold": [
+    "511"
+   ],
+   "pred": "511",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rikcort6mg 1-0-0 x 30 days",
+   "brand": "Rikcort 6mg Tablet",
+   "gold": [
+    "502"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "two brands fit equally: Rikcort 6mg Tablet, Rikcort 6mg Oral Suspension"
+  },
+  {
+   "line": "T. Cefushine 500 OD x 1 month",
+   "brand": "Cefushine 500 Tablet",
+   "gold": [
+    "79"
+   ],
+   "pred": "79",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Ccad 10mg Tablet x 30 days",
+   "brand": "Ccad 10mg Tablet",
+   "gold": [
+    "1565"
+   ],
+   "pred": "1565",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "dlt 6 0-0-1",
+   "brand": "Dlt 6 Tablet",
+   "gold": [
+    "502"
+   ],
+   "pred": "502",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx STRONE100 0-0-1 for 5 days",
+   "brand": "Strone 100 Capsule",
+   "gold": [
+    "974"
+   ],
+   "pred": "974",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. COSVOM-MD BD",
+   "brand": "Cosvom-MD Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Glimiflo M Forte 1mg/1000mg Tablet PR TDS for 5 days",
+   "brand": "Glimiflo M Forte 1mg/1000mg Tablet PR",
+   "gold": [
+    "1481"
+   ],
+   "pred": "1481",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx telmee 40mg 0-0-1",
+   "brand": "Telmee 40mg Tablet",
+   "gold": [
+    "300"
+   ],
+   "pred": "300",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Dikin Plus BD",
+   "brand": "Dikin Plus Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Clicef200mg Tablet DT 1-0-1 for 5 days",
+   "brand": "Clicef 200mg Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Irtafung100 1-1-1 x 1 month",
+   "brand": "Itrafung 100 Capsule",
+   "gold": [
+    "2914",
+    "384"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Itrafung 100 Capsule)"
+  },
+  {
+   "line": "Sal Levo 500mg Tablet HS for 5 days",
+   "brand": "Sal Levo 500mg Tablet",
+   "gold": [
+    "96"
+   ],
+   "pred": "96",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "C. Ocidon 20mg 0-0-1 for 5 days",
+   "brand": "Ocidon 20mg Capsule",
+   "gold": [
+    "207"
+   ],
+   "pred": "207",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Maxeron 5mg Syrup HS x 30 days",
+   "brand": "Maxeron 5mg Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "monteral-lc 5mg/10mg HS x 30 days",
+   "brand": "Monteral-LC 5mg/10mg Tablet",
+   "gold": [
+    "252"
+   ],
+   "pred": "252",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Kuffcare BR Syrup for 5 days",
+   "brand": "Kuffcare BR Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Sumcef LB200mg DT TDS x 1 month",
+   "brand": "Sumcef LB 200mg Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cefihex 100mg",
+   "brand": "Cefihex 100mg Tablet",
+   "gold": [
+    "54"
+   ],
+   "pred": "54",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Droect MT 1-0-1 x 30 days",
+   "brand": "Drocet MT Syrup",
+   "gold": [
+    "1711"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Drocet MT Syrup)"
+  },
+  {
+   "line": "Tab. Neuromed-GF300mg/500mcg Tablet OD",
+   "brand": "Neuromed-GF 300mg/500mcg Tablet",
+   "gold": [
+    "1640"
+   ],
+   "pred": "1640",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Dexoaln MR 1-0-1 x 30 days",
+   "brand": "Dexolan Capsule MR",
+   "gold": [
+    "2308"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Dexolan Capsule MR)"
+  },
+  {
+   "line": "Tab. Azimits 250mg TDS x 30 days",
+   "brand": "Azimits 250mg Tablet",
+   "gold": [
+    "18"
+   ],
+   "pred": "18",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "lipril 10 tablet BD x 1 month",
+   "brand": "Lipril 10 Tablet",
+   "gold": [
+    "1149"
+   ],
+   "pred": "1149",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. rayflox200mg 1-0-0",
+   "brand": "Rayflox 200mg Tablet",
+   "gold": [
+    "101"
+   ],
+   "pred": "101",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Ultra Dep 25mg/10mg 1-1-1",
+   "brand": "Ultra Dep 25mg/10mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Amafit-M1 PR 1-1-1 for 5 days",
+   "brand": "Amafit-M1 Tablet PR",
+   "gold": [
+    "904"
+   ],
+   "pred": "904",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "C. Ifimox 250mg BD for 5 days",
+   "brand": "Ifimox 250mg Capsule",
+   "gold": [
+    "44"
+   ],
+   "pred": "44",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Govarin M 80mg/250mg 0-0-1 x 30 days",
+   "brand": "Govarin M 80mg/250mg Tablet",
+   "gold": [
+    "878"
+   ],
+   "pred": "878",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx PRESDOWN40MG 1-0-1",
+   "brand": "Presdown 40mg Tablet",
+   "gold": [
+    "300"
+   ],
+   "pred": "300",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. grandcef 100mg dt x 30 days",
+   "brand": "Grandcef 100mg Tablet DT",
+   "gold": [
+    "65"
+   ],
+   "pred": "65",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Ciclo P 100mg/500mg TDS x 30 days",
+   "brand": "Ciclo P 100mg/500mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Curime 35mg SR OD",
+   "brand": "Curime 35mg Tablet SR",
+   "gold": [
+    "1088"
+   ],
+   "pred": "1088",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. M Let T 40mg/50mg OD",
+   "brand": "M Let T 40mg/50mg Tablet",
+   "gold": [
+    "1106"
+   ],
+   "pred": "1106",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Flutrac60mg Capsule HS",
+   "brand": "Flutrac 60mg Capsule",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "TENLICRAFT-M SR BD for 5 days",
+   "brand": "Tenlicraft-M Tablet SR",
+   "gold": [
+    "1129"
+   ],
+   "pred": "1129",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx cefimo 200mg 0-0-1",
+   "brand": "Cefimo 200mg Tablet",
+   "gold": [
+    "55"
+   ],
+   "pred": "55",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Sartel Trio Tablet BD for 5 days",
+   "brand": "Sartel Trio Tablet",
+   "gold": [
+    "1816"
+   ],
+   "pred": "1816",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. salbusun t4 mg/200 mg tablet x 1 month",
+   "brand": "Salbusun T 4 mg/200 mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "no search hit"
+  },
+  {
+   "line": "ODIPIN2.5MG",
+   "brand": "Odipin 2.5mg Tablet",
+   "gold": [
+    "2490"
+   ],
+   "pred": "2490",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Gdopine 10mg 1-1-1",
+   "brand": "Gdopine 10mg Tablet",
+   "gold": [
+    "2050"
+   ],
+   "pred": "2050",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx EMETSAL 10MG BD",
+   "brand": "Emestal 10mg Tablet",
+   "gold": [
+    "186"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Emestal 10mg Tablet)"
+  },
+  {
+   "line": "Fap MR 100mg/2mg Tablet BD for 5 days",
+   "brand": "Fap MR 100mg/2mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Talimem 10 HS",
+   "brand": "Talimem 10 Tablet",
+   "gold": [
+    "2311"
+   ],
+   "pred": "2311",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Neoclox 500mg HS",
+   "brand": "Neoclox 500mg Capsule",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Cmvir450mg 0-0-1 for 5 days",
+   "brand": "Cmvir 450mg Tablet",
+   "gold": [
+    "746"
+   ],
+   "pred": "746",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Egafex M10mg/120mg Tablet TDS",
+   "brand": "Egafex M 10mg/120mg Tablet",
+   "gold": [
+    "556"
+   ],
+   "pred": "556",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Pentomed40mg TDS x 1 month",
+   "brand": "Pentomed 40mg Tablet",
+   "gold": [
+    "212"
+   ],
+   "pred": "212",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Uroprin 300 TDS",
+   "brand": "Uroprin 300 Tablet",
+   "gold": [
+    "2222"
+   ],
+   "pred": "2222",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Beatcharge D3 1-1-1 x 30 days",
+   "brand": "Beatcharge D3 Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "L-Siacet5mg Tablet",
+   "brand": "L-Siacet 5mg Tablet",
+   "gold": [
+    "248"
+   ],
+   "pred": "248",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. Itraease 200mg Capsule BD",
+   "brand": "Itraease 200mg Capsule",
+   "gold": [
+    "1456",
+    "2915"
+   ],
+   "pred": "1456",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Fyne 400mg Tablet for 5 days",
+   "brand": "Fyne 400mg Tablet",
+   "gold": [
+    "555"
+   ],
+   "pred": "555",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Lazatr AH40mg/5mg/12.5mg 1-0-0 x 1 month",
+   "brand": "Lazart AH 40mg/5mg/12.5mg Tablet",
+   "gold": [
+    "1410"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Lazart AH 40mg/5mg/12.5mg Tablet)"
+  },
+  {
+   "line": "Rx falcimax 80mg/480mg HS",
+   "brand": "Falcimax 80mg/480mg Tablet",
+   "gold": [
+    "1222"
+   ],
+   "pred": "1222",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx osbraec k 2 softgel 1-0-1 for 5 days",
+   "brand": "Osbrace K 2 Softgel Capsule",
+   "gold": [
+    "1541"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Osbrace K 2 Softgel Capsule)"
+  },
+  {
+   "line": "Migaizn 5mg x 1 month",
+   "brand": "Migazin 5mg Tablet",
+   "gold": [
+    "324"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Migazin 5mg Tablet)"
+  },
+  {
+   "line": "amlodil-l 5mg/5mg HS",
+   "brand": "AMLODIL-L 5MG/5MG TABLET",
+   "gold": [
+    "285"
+   ],
+   "pred": "285",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Adimox 500 TDS x 1 month",
+   "brand": "Adimox 500 Capsule",
+   "gold": [
+    "45"
+   ],
+   "pred": "45",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "azee500 tablet 1-0-1",
+   "brand": "Azee 500 Tablet",
+   "gold": [
+    "72"
+   ],
+   "pred": "72",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. rabriton 20mg tablet x 1 month",
+   "brand": "Rabriton 20mg Tablet",
+   "gold": [
+    "215"
+   ],
+   "pred": "215",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Bravodox50mg Dry BD for 5 days",
+   "brand": "Bravodox 50mg Dry Syrup",
+   "gold": [
+    "1437"
+   ],
+   "pred": "1437",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. Flutrol 250 OD x 30 days",
+   "brand": "Flutrol 250 Capsule",
+   "gold": [
+    "532"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Sporocef 200mg DT HS for 5 days",
+   "brand": "Sporocef 200mg Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Itsten 100mg Capsule",
+   "brand": "Itsten 100mg Capsule",
+   "gold": [
+    "2914",
+    "384"
+   ],
+   "pred": "384",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Afocoxib MR60mg/4mg 1-0-1 x 30 days",
+   "brand": "Afocoxib MR 60mg/4mg Tablet",
+   "gold": [
+    "1618"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Alter D 50mg/10mg BD x 1 month",
+   "brand": "Alter D 50mg/10mg Tablet",
+   "gold": [
+    "8"
+   ],
+   "pred": "8",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx retrozole ld75mg/20mg capsule sr",
+   "brand": "Retrozole LD 75mg/20mg Capsule SR",
+   "gold": [
+    "482"
+   ],
+   "pred": "482",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Caropen 40mg OD x 30 days",
+   "brand": "Caropen 40mg Tablet",
+   "gold": [
+    "212"
+   ],
+   "pred": "212",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Mosartan H 0-0-1",
+   "brand": "Mosartan H Tablet",
+   "gold": [
+    "287"
+   ],
+   "pred": "287",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx provak1e00mg tablet BD",
+   "brand": "Provake 100mg Tablet",
+   "gold": [
+    "2330"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Provake 100mg Tablet)"
+  },
+  {
+   "line": "Tab. DICTATE 250MG TABLET ER 1-0-1 x 30 days",
+   "brand": "Dictate 250mg Tablet ER",
+   "gold": [
+    "2104"
+   ],
+   "pred": "2104",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx CILIDIN TCH 40MG/10MG/12.5MG",
+   "brand": "Cilidin TCH 40mg/10mg/12.5mg Tablet",
+   "gold": [
+    "2137"
+   ],
+   "pred": "1284",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Asofal CF200mg/200mg OD for 5 days",
+   "brand": "Asofal CF 200mg/200mg Tablet",
+   "gold": [
+    "381"
+   ],
+   "pred": "381",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx DROMINAC80MG 1-0-0 x 1 month",
+   "brand": "Drominac 80mg Tablet",
+   "gold": [
+    "1607"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "two brands fit equally: Drominac Tablet, Drominac 80mg Tablet"
+  },
+  {
+   "line": "Acag-T8 0-0-1 x 30 days",
+   "brand": "Acag-T8 Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "C. smorab d 30mg/20mg sr 1-1-1 for 5 days",
+   "brand": "Smorab D 30mg/20mg Capsule SR",
+   "gold": [
+    "214"
+   ],
+   "pred": "214",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Covax-NZ BD for 5 days",
+   "brand": "Covax-NZ Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. Phylin A100mg Capsule OD",
+   "brand": "Phylin A 100mg Capsule",
+   "gold": [
+    "541"
+   ],
+   "pred": "541",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "C. RabiwayD-SR 1-0-1",
+   "brand": "Rabiway-DSR Capsule",
+   "gold": [
+    "214"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Rabicad-LS Capsule SR)"
+  },
+  {
+   "line": "T. Zool10mg",
+   "brand": "Zool 10mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Aceco-T Tablet 1-0-1",
+   "brand": "Aceco-T Tablet",
+   "gold": [
+    "517"
+   ],
+   "pred": "517",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. dazi 200mg oral 0-0-1",
+   "brand": "Dazi 200mg Oral Suspension",
+   "gold": [
+    "1521"
+   ],
+   "pred": "1521",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx atormin100mg 1-0-1",
+   "brand": "Atormin 100mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Zevacef CV 200mg/125mg HS x 1 month",
+   "brand": "Zevacef CV 200mg/125mg Tablet",
+   "gold": [
+    "383"
+   ],
+   "pred": "383",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx zumlid p 100mg/325mg OD",
+   "brand": "Zumlid P 100mg/325mg Tablet",
+   "gold": [
+    "19"
+   ],
+   "pred": "19",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Fulnac100mg 1-1-1",
+   "brand": "Fulnac 100mg Tablet",
+   "gold": [
+    "2"
+   ],
+   "pred": "2",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Kivicalm10 mg/2 mg 1-1-1 for 5 days",
+   "brand": "Kivicalm 10 mg/2 mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Megadol Kid HS",
+   "brand": "Megadol Kid Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. RIVOXAMAC10MG TDS",
+   "brand": "Rivoxamac 10mg Tablet",
+   "gold": [
+    "1780"
+   ],
+   "pred": "1780",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Indapace 5mg BD",
+   "brand": "Indapace 5mg Tablet",
+   "gold": [
+    "1566"
+   ],
+   "pred": "1566",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Talyol 5 1-0-0",
+   "brand": "Talyol 5 Tablet",
+   "gold": [
+    "1257"
+   ],
+   "pred": "1257",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Drocef 1-0-1 x 30 days",
+   "brand": "Drocef Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Knott Plus100 mg/500 mg Tablet",
+   "brand": "Knott Plus 100 mg/500 mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. ABEND 400MG 0-0-1",
+   "brand": "Abend 400mg Tablet",
+   "gold": [
+    "1236"
+   ],
+   "pred": "1236",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Magnate D 0-0-1 x 1 month",
+   "brand": "Magnate D Suspension",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Kavmox CV Dry BD",
+   "brand": "Kavmox CV Dry Syrup",
+   "gold": [
+    "36"
+   ],
+   "pred": "36",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Evaxpod 200 Tablet 0-0-1 x 30 days",
+   "brand": "Evaxpod 200 Tablet",
+   "gold": [
+    "66"
+   ],
+   "pred": "66",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. tremoilde p BD x 30 days",
+   "brand": "Tremolide P Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "unsure (closest: Tremolide P Syrup)"
+  },
+  {
+   "line": "Tab. AGONYX-MR x 1 month",
+   "brand": "Agonyx-MR Tablet",
+   "gold": [
+    "517"
+   ],
+   "pred": null,
+   "status": "none",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "rapiclav375 OD",
+   "brand": "Rapiclav 375 Tablet",
+   "gold": [
+    "401"
+   ],
+   "pred": "401",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Femcof SL HS",
+   "brand": "Femcof SL Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Rozidal 1mg Tablet",
+   "brand": "Rozidal 1mg Tablet",
+   "gold": [
+    "1957"
+   ],
+   "pred": "1957",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Syp. Kufdoz Syrup x 30 days",
+   "brand": "Kufdoz Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Renodapt S 360 HS for 5 days",
+   "brand": "Renodapt S 360 Tablet",
+   "gold": [
+    "2122"
+   ],
+   "pred": "2122",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Prcoeive SR 200 Tablet BD for 5 days",
+   "brand": "Proceive SR 200 Tablet",
+   "gold": [
+    "733"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Proceive SR 200 Tablet)"
+  },
+  {
+   "line": "Rx AXOVOL 200MG 1-0-1",
+   "brand": "Axovol 200mg Tablet",
+   "gold": [
+    "1312"
+   ],
+   "pred": "1312",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Smopdo DS 100mg Dry Syrup",
+   "brand": "Smopod DS 100mg Dry Syrup",
+   "gold": [
+    "1553"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Smopod DS 100mg Dry Syrup)"
+  },
+  {
+   "line": "Tab. Droulte Tablet BD",
+   "brand": "Drolute Tablet",
+   "gold": [
+    "496"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Drolute Tablet)"
+  },
+  {
+   "line": "Xnafix AZ 200mg/250mg Tablet TDS",
+   "brand": "Xanfix AZ 200mg/250mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "unsure (closest: Xanfix AZ 200mg/250mg Tablet)"
+  },
+  {
+   "line": "Olet 15mg Tablet x 1 month",
+   "brand": "Olet 15mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "avopod 200mg dt BD x 30 days",
+   "brand": "Avopod 200mg Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Sazithro500mg OD x 1 month",
+   "brand": "Sazithro 500mg Tablet",
+   "gold": [
+    "72"
+   ],
+   "pred": "72",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Depapod CV 200mg/125mg 1-1-1 x 30 days",
+   "brand": "Depapod CV 200mg/125mg Tablet",
+   "gold": [
+    "383"
+   ],
+   "pred": "383",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx OLMECER CH20MG/12.5MG 1-0-1",
+   "brand": "Olmecer CH 20mg/12.5mg Tablet",
+   "gold": [
+    "1731"
+   ],
+   "pred": "1731",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "qucef100mg dt 1-0-1 for 5 days",
+   "brand": "Qucef 100mg Tablet DT",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. Naze 0.5mg 0-0-1",
+   "brand": "Naze 0.5mg Tablet",
+   "gold": [
+    "319"
+   ],
+   "pred": "319",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Azifine + 500 OD",
+   "brand": "Azifine + 500 Tablet",
+   "gold": [
+    "72"
+   ],
+   "pred": "72",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "rosuvotin cv20mg/75mg 1-1-1",
+   "brand": "Rosuvotin CV 20mg/75mg Capsule",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx kyocet 5mg HS",
+   "brand": "Kyocet 5mg Tablet",
+   "gold": [
+    "248"
+   ],
+   "pred": "248",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx THIOBEL8MG CAPSULE 1-0-0 x 1 month",
+   "brand": "Thiobel 8mg Capsule",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Fetnim P 100mg/325mg 1-1-1 x 30 days",
+   "brand": "Fetnim P 100mg/325mg Tablet",
+   "gold": [
+    "19"
+   ],
+   "pred": "19",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Betamox Plus 250mg/250mg/60Million spores HS",
+   "brand": "Betamox Plus 250mg/250mg/60Million spores Capsule",
+   "gold": [],
+   "pred": "40",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Cap. raydom-pt sr 1-1-1 for 5 days",
+   "brand": "Raydom-PT Capsule SR",
+   "gold": [
+    "465"
+   ],
+   "pred": "465",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx oxcp 200 capsule OD x 30 days",
+   "brand": "Oxcp 200 Capsule",
+   "gold": [
+    "1737"
+   ],
+   "pred": "1737",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "FACOLD SYRUP 1-0-0 for 5 days",
+   "brand": "Facold Syrup",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Femxip N 0.5mg/10mg Tablet TDS x 30 days",
+   "brand": "Femxip N 0.5mg/10mg Tablet",
+   "gold": [
+    "2316"
+   ],
+   "pred": "2316",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. Amrizin 10mg OD x 1 month",
+   "brand": "Amrizin 10mg Tablet",
+   "gold": [
+    "323"
+   ],
+   "pred": "323",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx GNACEF LB 200MG 1-0-0 x 30 days",
+   "brand": "Gancef LB 200mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "unresolved",
+   "ok": true,
+   "unsafe": false,
+   "why": "unsure (closest: Enacef 200 LB Tablet DT)"
+  },
+  {
+   "line": "T. Storvas D 10 HS x 30 days",
+   "brand": "Storvas D 10 Tablet",
+   "gold": [
+    "2052"
+   ],
+   "pred": "2052",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Tab. libset tablet HS for 5 days",
+   "brand": "Libset Tablet",
+   "gold": [
+    "2321"
+   ],
+   "pred": "2321",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "zofan400mg",
+   "brand": "Zofan 400mg Tablet",
+   "gold": [
+    "102"
+   ],
+   "pred": "102",
+   "status": "same",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Pregalla-M",
+   "brand": "Pregalla-M Capsule",
+   "gold": [
+    "1765"
+   ],
+   "pred": "1765",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx ENDOGILM TRIO1.2MG BD for 5 days",
+   "brand": "Endoglim Trio 1.2mg Tablet",
+   "gold": [
+    "1843"
+   ],
+   "pred": null,
+   "status": "unresolved",
+   "ok": false,
+   "unsafe": false,
+   "why": "unsure (closest: Endoglim Trio 1.2mg Tablet)"
+  },
+  {
+   "line": "Rx Ciwi TZ 500 mg/600 mg 1-0-1 x 1 month",
+   "brand": "Ciwi TZ 500 mg/600 mg Tablet",
+   "gold": [
+    "84"
+   ],
+   "pred": "84",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Pregem NT75mg/10mg/1500mcg OD",
+   "brand": "Pregem NT 75mg/10mg/1500mcg Tablet",
+   "gold": [
+    "1764"
+   ],
+   "pred": "1383",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. INKFLAM SP50MG/325MG/10MG OD x 30 days",
+   "brand": "Inkflam SP 50mg/325mg/10mg Tablet",
+   "gold": [
+    "613"
+   ],
+   "pred": "21",
+   "status": "check",
+   "ok": false,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx Lam LA 0.5mg Tablet HS",
+   "brand": "Lam LA 0.5mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "T. noxpic p 8mg/500mg x 1 month",
+   "brand": "Noxpic P 8mg/500mg Tablet",
+   "gold": [],
+   "pred": null,
+   "status": "none",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  },
+  {
+   "line": "Rx herab-dsr capsule HS x 1 month",
+   "brand": "Herab-DSR Capsule",
+   "gold": [
+    "214"
+   ],
+   "pred": "214",
+   "status": "check",
+   "ok": true,
+   "unsafe": false,
+   "why": "every typed word and strength matches one brand"
+  }
+ ]
+}

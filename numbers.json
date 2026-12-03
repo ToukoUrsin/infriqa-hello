@@ -72,6 +72,20 @@
    "llm_calls_per_prescription": 0.0
   },
   {
+   "method": "SameSalt v3.2, rules only (LLM off, in-process, no network)",
+   "file": "eval/results/test_rules_v3_2.json",
+   "version": "v3.2",
+   "n": 300,
+   "correct_pct": 80.3,
+   "unsafe_pct": 0.3,
+   "unsafe_n": 1,
+   "found_when_exists_pct": 74.4,
+   "cost_per_prescription_usd": 0.0,
+   "p50_ms": 373,
+   "p95_ms": 575,
+   "llm_calls_per_prescription": 0.0
+  },
+  {
    "method": "v1 on Fly.io: tool loop",
    "file": "eval/results/test_live_v1.json",
    "version": "v1",

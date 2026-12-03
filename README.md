@@ -8,7 +8,7 @@ Type or photograph an Indian prescription; SameSalt finds the Jan Aushadhi gener
 
 **Backup host, same image (Fly.io):** https://hk-infriqa-design-build-o.fly.dev · ops: https://hk-infriqa-design-build-o.fly.dev/ops
 
-Both hosts scale to zero when idle, so the first request after a quiet spell waits for a cold start (seen up to about 22 s on Infriqa). **Try a sample photo** runs the photo path on a synthetic printed prescription.
+Both hosts scale to zero when idle, so the first request after a quiet spell waits for a cold start (measured by outside testers at 19–27 s on Infriqa). **Try a sample photo** runs the photo path on a synthetic printed prescription.
 
 ![SameSalt](docs/screen.png)
 
@@ -19,7 +19,7 @@ India's Jan Aushadhi scheme (PMBJP) sells 2,453 generic medicines through govern
 ## What SameSalt does
 
 1. Reads the prescription: typed lines, or a photo read by a vision model.
-2. Parses the dose deterministically: 1-0-1, ½, BD/OD/TDS, "1 tab daily", "half tab", weekly, SOS, "x 5 days", and notes like "after food", "AC" or "at night". More than 4 a day gets a "check the dose" note.
+2. Parses the dose deterministically: 1-0-1, ½, BD/OD/TDS, "1 tab daily", "half tab", weekly, SOS, "x 5 days", and notes like "after food", "AC", "HS" or "at night". More than 4 a day gets a "check the dose" note.
 3. A line that is already a generic name ("Metformin 500 mg") goes straight to the Jan Aushadhi product with those salts and strengths. A near-miss spelling of a salt ("Metfromin") takes the same path but is shown as CHECK, saying what we read.
 4. For a brand line, a resolver agent finds the brand record using a search tool over 253,973 Indian brands. When the brand name has no number, a typed strength is matched against the brand's composition.
 5. A deterministic matcher compares a canonical key, `salts@strength # form # release`, against the Jan Aushadhi list, and stamps each line:
@@ -32,6 +32,7 @@ India's Jan Aushadhi scheme (PMBJP) sells 2,453 generic medicines through govern
    - the brand has words the line doesn't (Telma vs Telma H);
    - the release differs from what was typed (SR, ER, CR, XL: plain typed, a modified-release brand found, or the reverse);
    - the brand record's composition may be cut short in the source data;
+   - no strength was typed and the brand comes in more than one strength;
    - the medicine has a narrow therapeutic index (warfarin, levothyroxine, phenytoin, carbamazepine, lithium, digoxin and similar), where a brand switch needs the doctor.
 7. The pricer multiplies unit prices by the dose for the course length (30 days when none is given). SOS lines and lines where Jan Aushadhi is not cheaper are shown but left out of the total.
 
@@ -41,7 +42,7 @@ The prefilled example prescription gives 4 SAME and 1 CHECK: ₹1,823 a month br
 
 ## Results (held-out test set)
 
-Every number below comes from [numbers.json](numbers.json), which [scripts/make_numbers.py](scripts/make_numbers.py) writes from `eval/results/*.json`. The current version is v3.1 on Infriqa: **88% correct, 0.3% unsafe (1 of 300 lines), p50 2174 ms, p95 4032 ms, $0.000425 model cost per prescription.**
+Every number below comes from [numbers.json](numbers.json), which [scripts/make_numbers.py](scripts/make_numbers.py) writes from `eval/results/*.json`. The last measured version is v3.1 on Infriqa (v3.2 changed only the cases in the change log; its rules-only score is unchanged): **88% correct, 0.3% unsafe (1 of 300 lines), p50 2174 ms, p95 4032 ms, $0.000425 model cost per prescription.**
 
 The test set has 300 synthetic, noisy typed lines, grouped into 60 prescriptions of 5 lines each. They are generated from real brand names with typos, dose notation and `Tab.` prefixes, and use brands disjoint from the dev set. The gold labels come from Claude Opus 5.5, given the full Jan Aushadhi list and blind to every method. Pharmacists did not check them.
 
@@ -52,6 +53,7 @@ The test set has 300 synthetic, noisy typed lines, grouped into 60 prescriptions
 | SameSalt v2, rules only (LLM off, in-process, no network) | 80.7% | 0.3% | 74.9% | 298 ms | $0 |
 | SameSalt v3, rules only (LLM off, in-process, no network) | 80.3% | 0.3% | 74.4% | 289 ms | $0 |
 | SameSalt v3.1, rules only (LLM off, in-process, no network) | 80.3% | 0.3% | 74.4% | 427 ms | $0 |
+| SameSalt v3.2, rules only (LLM off, in-process, no network) | 80.3% | 0.3% | 74.4% | 373 ms | $0 |
 | v1 on Fly.io: tool loop | 87% | 0.3% | 83.3% | 3237 ms | $0.000589 |
 | v2 on Fly.io: prefetch | 88% | 0.7% | 84.2% | 1782 ms | $0.000398 |
 | Drill, v2 on Fly.io: LLM switched off | 80.7% | 0.3% | 74.9% | 258 ms | $0 |
@@ -117,7 +119,7 @@ The eval sets are rebuilt with `eval/make_set.py` (seeds 7 and 11) and labelled 
 ## Operate
 
 - **Telemetry**, one row per request: latency, tokens, cost, fallback, cache hit, version, strategy, source (web / eval / drill / canary). A request is tagged anything but web only when it carries the deployment's `OPS_KEY`, so outside traffic cannot move itself out of the objectives. Stored in Infriqa's managed Postgres (`DATABASE_URL`), or SQLite on the Fly.io backup.
-- **[/ops](https://infriqa-hello-dev.infriqa.ai/ops)** shows the service objectives with OK/Breach stamps, live p50/p95, error and fallback rates, cost per prescription, a table by version/strategy/source, the bundled eval table and the change log. Also `/metrics` (Prometheus text with HELP/TYPE, labelled by version), `/readyz` and `/healthz`. Nothing scrapes `/metrics` yet and there is no alerting: the canary runs inside every release, and the objectives are read on `/ops`.
+- **[/ops](https://infriqa-hello-dev.infriqa.ai/ops)** shows the service objectives with OK/Breach stamps, live p50/p95, error and fallback rates, cost per prescription, a table by version/strategy/source, the bundled eval table and the change log. Also `/metrics` (Prometheus text with HELP/TYPE; the version label is the running version, and the figures cover all of the last hour's requests), `/readyz` and `/healthz`. Nothing scrapes `/metrics` yet and there is no alerting: the canary runs inside every release, and the objectives are read on `/ops`.
 - **Releases** go through [scripts/release.sh](scripts/release.sh): unit tests → rules-only eval gate (≥78% correct, ≤1.5% unsafe on the dev set) → Infriqa deploy through its deploy API → Fly.io deploy → canary on both hosts → one JSON line appended to [ops/releases.jsonl](ops/releases.jsonl). Releases v3 and v3.1: gate 83.7% / 0.3%, canary passed on both hosts.
 - **Canary** ([scripts/canary.sh](scripts/canary.sh)): readiness, then a known prescription that must return three exact codes in under 15 s, and must not come from the fallback path. It reports the wake time and the match time separately.
 - **GitHub Actions is blocked on this account by a billing lock.** The [ci.yml](.github/workflows/ci.yml) and [canary.yml](.github/workflows/canary.yml) workflows are kept for reference with manual triggers only, so they don't fail on every push; `release.sh` runs the same steps.
@@ -186,11 +188,11 @@ Notes from using it, kept as they happened:
 
 - The brand list is a 2023 snapshot of about 254k names. Some common brands are missing from it (for example Shelcal, Becosules, Neurobion Forte, Liv 52); those lines show as not found. Some resolve to a near namesake instead: "Crocin 650" can come back as Crocin Pain Relief (paracetamol + caffeine), shown as CHECK with the extra words named.
 - Only 144,078 of 253,973 brand records have a complete composition. In the rest the source cut multi-salt compositions to two ingredients, so a match there is shown as CHECK, never SAME.
-- Doses in units (insulin, "Lantus 10 units") are not priced.
+- Doses in units (insulin, "Lantus 10 units") are not priced, and insulin pack forms (vial, cartridge, pen) are not compared: such lines stay CHECK.
 - Brand prices are from about 2023. Jan Aushadhi MRPs are current. Kendra stock is not known.
 - 1,727 of 2,453 Jan Aushadhi products got a full key (1,693 distinct keys; some products share one). The rest (devices, nutraceuticals, ambiguous names) are never matched.
 - The eval is synthetic with LLM gold labels. Photo reading was checked only on a computer-generated sample image, not on real photos or handwriting.
-- Cold starts: both hosts scale to zero, so the first request after idle can take up to about 22 s on Infriqa.
+- Cold starts: both hosts scale to zero, so the first request after idle has taken 19–27 s on Infriqa, with a blank page until it answers.
 - On Fly.io, telemetry lives in SQLite on the machine and resets when it scales to zero.
 - This is not medical advice. Switching should go through a pharmacist or doctor.
 

@@ -129,7 +129,7 @@ def match(brand_id, per_day, days):
         if other:
             names = sorted({o["generic_name"] for o in other}, key=lambda n: (len(n), n))
             res["checks"].append("Jan Aushadhi sells these salts as: " + "; ".join(names[:5]) + (f" (and {len(names) - 5} more)" if len(names) > 5 else "")
-                                 + ". Different strength or release: not a switch without your doctor.")
+                                 + ". A different strength, form or release is not a switch without your doctor.")
         else:
             res["checks"].append("No Jan Aushadhi product with these salts at this strength, form and release.")
     if code and not b["composition_complete"]:
@@ -186,10 +186,16 @@ def guard(res, query):
     why = []
     if qt and nt and qt[0] != nt[0]:
         why.append(f"We read \u201c{qt[0]}\u201d as {b['name']}. If your strip shows a different name, this row is not your medicine.")
-    if f.get("extra_words"):
+    typed_flat = re.sub(r"[^a-z0-9]", "", query.lower())
+    extra = [w for w in f.get("extra_words") or [] if re.sub(r"[^a-z0-9]", "", w) not in typed_flat]
+    if extra:
+        f = dict(f, extra_words=extra)
+    if extra:
         why.append(f"The brand record has \u201c{' '.join(f['extra_words'])}\u201d in its name, which you did not type. Check the strip.")
-    elif f.get("coverage", 1) < 0.999 and not why:
+    elif f.get("coverage", 1) < 0.999 and not why and not f.get("extra_words"):
         why.append(f"Part of what you typed is not in the brand name {b['name']}. Check the strip.")
+    if not re.search(r"\d", query) and res.get("status") == "same" and catalog.other_strength(b):
+        why.append(f"You did not type a strength; we matched {res['brand']['composition']}. Check that your strip shows this strength.")
     typed_rel = [t for t in qt if t in REL_WORDS]
     if b["release"] == "modified" and not typed_rel:
         sib = catalog.plain_sibling(b)
@@ -212,6 +218,7 @@ def match_generic(j, per_day, days):
            "checks": [f"You typed a generic name. Jan Aushadhi sells exactly these salts and strengths as a {'slow-release ' if j['release'] == 'modified' else ''}{j['form']}. "
                       "No brand price, so no saving is shown."]}
     if any(n in NTI for n, _ in json.loads(j["salts"])):
+        res["status"] = "check"
         res["checks"].append("Narrow-therapeutic-index medicine: once on one maker's product, stay on it; ask your doctor before switching.")
     return res
 
@@ -276,7 +283,7 @@ def run(text=None, image=None, strategy="prefetch", source="web", use_cache=True
                  "monthly_ja_inr": round(sum(x["monthly_ja_inr"] for x in counted), 2),
                  "periods": sorted({x["period_days"] for x in counted})}
         total["monthly_saving_inr"] = round(total["monthly_brand_inr"] - total["monthly_ja_inr"], 2)
-        out = {"id": rid, "items": items, "total": total, "skipped": skipped}
+        out = {"id": rid, "items": items, "total": total, "skipped": skipped, "from_photo": bool(image)}
     except Exception as e:  # noqa: BLE001 — every failure is recorded and shown, never a stack trace
         error = ("photo:" if image else "") + type(e).__name__; out = {"id": rid, "items": [], "error": "Could not read this prescription. Try typing the lines."}
     ms = int((time.time() - t0) * 1000)

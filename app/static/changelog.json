@@ -48,5 +48,10 @@
   "when": "2026-12-03 v3.1 (11:43 UTC)",
   "what": "Fixes from an outside review: PPI tablets are gastro-resistant on the Jan Aushadhi side too (Nexpro 40 was CHECK with a backwards note); metoprolol succinate ER 47.5 mg is matched as the 50 mg it is labelled equivalent to (Met XL 50); the dose parser reads 'Stamlo 5 - 1-0-0' as one a day (was six), 'AC' and 'half tab'; a misspelt salt name ('Metfromin') goes to the generic path as CHECK; narrow-therapeutic-index medicines (warfarin, levothyroxine, phenytoin...) are CHECK; the error objective no longer counts unreadable photos; replay, drill and canary tags need a key, so web traffic cannot be relabelled; the objectives use this version's web traffic only. The app reported its version as v3 during the replay below (the image default was not bumped; fixed in the next release).",
   "effect": "Held-out replay on Infriqa: 88.0% correct, 0.3% unsafe, found 84.7%, p50 2174 ms, $0.000425 per prescription. Rules only: 80.3% correct, 0.3% unsafe."
+ },
+ {
+  "when": "2026-12-03 v3.2",
+  "what": "Fixes from a second outside review: 'Tab ... AC/PC/HS' lines lost the brand (the timing note was searched as part of the name); a brand typed with no strength is CHECK when the brand comes in other strengths ('Amlong' alone); a typed generic warfarin, levothyroxine or other narrow-therapeutic-index name is CHECK, not SAME; 'GP2' typed without a space no longer triggers a 'you did not type' note; half a tablet a day is labelled \u00bd a day (was 'once a week'); photo lines are labelled 'read:'; an over-long request gets a plain message instead of echoing the input.",
+  "effect": "Rules only on the held-out set: 80.3% correct, 0.3% unsafe (unchanged); the fixed cases are not in the synthetic set and have unit tests."
  }
 ]

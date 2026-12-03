@@ -1,5 +1,6 @@
 import base64, hmac, json, os, re, time, collections, threading
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -54,6 +55,11 @@ class MatchIn(BaseModel):
     image: str | None = Field(default=None, max_length=5_600_000)   # data:image/...;base64,
     strategy: str | None = None
     source: str | None = None
+
+@app.exception_handler(RequestValidationError)
+def bad_request(request: Request, exc: RequestValidationError):
+    # never echo the submitted text back
+    return JSONResponse({"error": "That is too long or not in the expected format. Type up to 2,000 characters (about 15 medicines)."}, status_code=422)
 
 @app.post("/api/match")
 def match(body: MatchIn, request: Request):

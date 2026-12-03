@@ -94,3 +94,12 @@ def test_round2_fixes():
     it = one("Metfromin 500 BD"); assert it["status"] == "check" and it["ja"]["code"] == "145"   # typo of a salt name: shown, never Same
     assert one("Warf 5 OD")["status"] == "check"                                                  # narrow therapeutic index
     assert one("Gemer 2 1-0-0")["status"] == "same"                                               # 'Gemer V2' is not its plain sibling
+
+def test_round3_fixes():
+    from app import agent, config, dose
+    config.LLM_DISABLED = True
+    assert dose.parse("Tab Telma 40 1-0-0 AC")[0] == "Telma 40 tablet"
+    one = lambda l: agent.run(text=l, source="eval", use_cache=False)["items"][0]
+    assert one("Tab Telma 40 1-0-0 AC")["status"] == "same"
+    assert one("Warfarin 5mg OD")["status"] == "check"
+    assert one("Amlong OD")["status"] == "check"
