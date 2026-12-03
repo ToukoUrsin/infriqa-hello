@@ -160,7 +160,7 @@ Notes from using it, kept as they happened:
 - Only 144,078 of 253,973 brand records have a complete composition. In the rest the source cut multi-salt compositions to two ingredients, so a match there is shown as CHECK, never SAME.
 - Brand prices are from about 2023. Jan Aushadhi MRPs are current. Kendra stock is not known.
 - 1,727 of 2,453 Jan Aushadhi products got a full key. The rest (devices, nutraceuticals, ambiguous names) are never matched.
-- Photo reading was checked on a printed sample, not on handwriting.
+- Photo reading was checked only on a computer-generated sample image, not on real photos or handwriting.
 - On Fly.io, telemetry lives in SQLite on the machine and resets when it scales to zero. On Infriqa it uses managed Postgres.
 - This is not medical advice. Switching should go through a pharmacist or doctor.
 
