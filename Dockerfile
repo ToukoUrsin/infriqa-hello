@@ -11,7 +11,7 @@ RUN gunzip -k data/raw/indian_medicine_data.csv.gz \
  && rm data/raw/indian_medicine_data.csv
 COPY app app
 COPY numbers.json ./
-ARG APP_VERSION=dev
+ARG APP_VERSION=v2
 ENV APP_VERSION=$APP_VERSION PORT=8080 PYTHONUNBUFFERED=1
 EXPOSE 8080
 RUN useradd -r -u 10001 app && chown -R app /srv
