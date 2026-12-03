@@ -1,5 +1,5 @@
 {
- "description": "Held-out test set: 300 synthetic, noisy typed prescription lines (60 prescriptions of 5 lines), brands disjoint from the dev set. Gold labels: Claude Opus 5.5 given the full Jan Aushadhi list, blind to every method. correct = recommended JA code is a gold code, or nothing recommended and gold has none. unsafe = shown as SAME with a wrong code. found = SAME/CHECK with a gold code when gold has one. Latency and cost measured against the deployed app (Fly.io, sin; the Infriqa row: Infriqa Managed on Azure eastus) including network from Helsinki.",
+ "description": "Held-out test set: 300 synthetic, noisy typed prescription lines (60 prescriptions of 5 lines), brands disjoint from the dev set. Gold labels: Claude Opus 5.5 given the full Jan Aushadhi list, blind to every method. correct = recommended JA code is a gold code, or nothing recommended and gold has none. unsafe = shown as SAME with a wrong code. found = SAME/CHECK with a gold code when gold has one. Latency and cost measured against the deployed app, including network from Helsinki: Infriqa Managed (Azure Container Apps, eastus) is the primary host; rows marked Fly.io ran on the backup host (Fly.io, sin).",
  "rows": [
   {
    "method": "B1: fuzzy salt-name search of the JA list",
@@ -30,9 +30,9 @@
    "llm_calls_per_prescription": null
   },
   {
-   "method": "SameSalt, rules only (LLM off, in-process, no network)",
+   "method": "SameSalt v2, rules only (LLM off, in-process, no network)",
    "file": "eval/results/test_rules.json",
-   "version": null,
+   "version": "v2",
    "n": 300,
    "correct_pct": 80.7,
    "unsafe_pct": 0.3,
@@ -44,7 +44,21 @@
    "llm_calls_per_prescription": 0.0
   },
   {
-   "method": "SameSalt v1 live: tool loop",
+   "method": "SameSalt v3, rules only (LLM off, in-process, no network)",
+   "file": "eval/results/test_rules_v3.json",
+   "version": "v3",
+   "n": 300,
+   "correct_pct": 80.3,
+   "unsafe_pct": 0.3,
+   "unsafe_n": 1,
+   "found_when_exists_pct": 74.4,
+   "cost_per_prescription_usd": 0.0,
+   "p50_ms": 289,
+   "p95_ms": 422,
+   "llm_calls_per_prescription": 0.0
+  },
+  {
+   "method": "v1 on Fly.io: tool loop",
    "file": "eval/results/test_live_v1.json",
    "version": "v1",
    "n": 300,
@@ -58,7 +72,7 @@
    "llm_calls_per_prescription": 2.03
   },
   {
-   "method": "SameSalt v2 live: prefetch (current)",
+   "method": "v2 on Fly.io: prefetch",
    "file": "eval/results/test_live_v2.json",
    "version": "v2",
    "n": 300,
@@ -72,7 +86,7 @@
    "llm_calls_per_prescription": 1.17
   },
   {
-   "method": "Drill: v2 live with LLM switched off",
+   "method": "Drill, v2 on Fly.io: LLM switched off",
    "file": "eval/results/test_drill_llm_off.json",
    "version": "v2",
    "n": 300,
@@ -86,7 +100,7 @@
    "llm_calls_per_prescription": 0.0
   },
   {
-   "method": "Same v2 image on Infriqa Managed (Azure, eastus)",
+   "method": "v2 on Infriqa: prefetch",
    "file": "eval/results/test_live_v2_infriqa.json",
    "version": "v2",
    "n": 300,
@@ -98,6 +112,48 @@
    "p50_ms": 1999,
    "p95_ms": 3456,
    "llm_calls_per_prescription": 1.13
+  },
+  {
+   "method": "v3 on Infriqa: tool loop",
+   "file": "eval/results/test_live_v3_loop_infriqa.json",
+   "version": "v3",
+   "n": 300,
+   "correct_pct": 86.7,
+   "unsafe_pct": 0.3,
+   "unsafe_n": 1,
+   "found_when_exists_pct": 83.3,
+   "cost_per_prescription_usd": 0.000618,
+   "p50_ms": 3767,
+   "p95_ms": 4854,
+   "llm_calls_per_prescription": 2.08
+  },
+  {
+   "method": "v3 on Infriqa: prefetch (current, primary host)",
+   "file": "eval/results/test_live_v3_infriqa.json",
+   "version": "v3",
+   "n": 300,
+   "correct_pct": 87.7,
+   "unsafe_pct": 0.3,
+   "unsafe_n": 1,
+   "found_when_exists_pct": 84.2,
+   "cost_per_prescription_usd": 0.000427,
+   "p50_ms": 2138,
+   "p95_ms": 4447,
+   "llm_calls_per_prescription": 1.23
+  },
+  {
+   "method": "Drill, v3 on Infriqa: LLM switched off",
+   "file": "eval/results/test_drill_infriqa.json",
+   "version": "v3",
+   "n": 300,
+   "correct_pct": 80.3,
+   "unsafe_pct": 0.3,
+   "unsafe_n": 1,
+   "found_when_exists_pct": 74.4,
+   "cost_per_prescription_usd": 0.0,
+   "p50_ms": 599,
+   "p95_ms": 1003,
+   "llm_calls_per_prescription": 0.0
   }
  ],
  "dev_rows": [
@@ -203,6 +259,63 @@
   "p50_ms": 258,
   "cost_per_prescription_usd": 0.0
  },
+ "current": {
+  "correct_pct": 87.7,
+  "unsafe_pct": 0.3,
+  "unsafe_n": 1,
+  "n": 300,
+  "found_when_exists_pct": 84.2,
+  "p50_ms": 2138,
+  "p95_ms": 4447,
+  "cost_per_prescription_usd": 0.000427,
+  "llm_calls_per_prescription": 1.23
+ },
+ "loop_vs_prefetch_infriqa": {
+  "p50_ms": [
+   3767,
+   2138,
+   -43.2
+  ],
+  "p95_ms": [
+   4854,
+   4447,
+   -8.4
+  ],
+  "cost_per_prescription_usd": [
+   0.000618,
+   0.000427,
+   -30.9
+  ],
+  "llm_calls_per_prescription": [
+   2.08,
+   1.23
+  ],
+  "correct_pct": [
+   86.7,
+   87.7
+  ]
+ },
+ "drill_infriqa": {
+  "correct_pct": 80.3,
+  "unsafe_pct": 0.3,
+  "p50_ms": 599,
+  "p95_ms": 1003,
+  "cost_per_prescription_usd": 0.0
+ },
+ "rules_v2_to_v3": {
+  "correct_pct": [
+   80.7,
+   80.3
+  ],
+  "unsafe_pct": [
+   0.3,
+   0.3
+  ],
+  "found_when_exists_pct": [
+   74.9,
+   74.4
+  ]
+ },
  "catalog": {
   "ja_products": 2453,
   "ja_products_with_key": 1727,
@@ -242,6 +355,9 @@
   "total": {
    "monthly_brand_inr": 1822.8,
    "monthly_ja_inr": 222.6,
+   "periods": [
+    30
+   ],
    "monthly_saving_inr": 1600.2
   }
  }

@@ -35,7 +35,7 @@ mkdir -p ops
 python -I - "$VERSION" "$STARTED" "$CORR" "$GATE" "$CANARY" "$(git rev-parse --short HEAD)" >> ops/releases.jsonl <<'PY'
 import json, sys, datetime
 v, started, corr, gate, canary, sha = sys.argv[1:]
-print(json.dumps({"version": v, "commit": sha, "started": started, "finished": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+print(json.dumps({"version": v, "commit": sha, "started": started, "finished": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                   "gate_rules_correct_unsafe_pct": gate, "infriqa_deploy": corr, "fly": "deployed", "canary": canary}))
 PY
 echo "release $VERSION recorded in ops/releases.jsonl"

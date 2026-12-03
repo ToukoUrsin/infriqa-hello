@@ -1,0 +1,1 @@
+{"version": "v3", "commit": "4f40548", "started": "2026-12-03T10:43:30Z", "finished": "2026-12-03T10:49:27Z", "gate_rules_correct_unsafe_pct": "83.7 0.3", "infriqa_deploy": "mng_infriqa-hell_dev_1796294655", "fly": "deployed", "canary": "canary infriqa-hello-dev.infriqa.ai PASS wake_ms=516 match_ms=5304; hk-infriqa-design-build-o.fly.dev PASS wake_ms=6421 match_ms=2325;"}

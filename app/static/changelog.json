@@ -28,5 +28,20 @@
   "when": "2026-12-03 07:33",
   "what": "Second deployment of the same v2 image on Infriqa Managed (Azure Container Apps, eastus), with Infriqa's managed Postgres as the telemetry store. Held-out test replayed against it.",
   "effect": "Correct 87.7%, unsafe 0.3%, p50 1999 ms, $0.000393 per prescription, against 88.0% / 0.7% / 1782 ms on Fly.io."
+ },
+ {
+  "when": "2026-12-03 v3",
+  "what": "Fixes from a fresh-tester pass: a guard (Checker) turns SAME into CHECK when the typed first word is not the brand's, when the brand has words the line lacks, or when the release type (SR, ER, CR...) differs from what was typed; strengths are read from the composition when the brand name has no number; generic-name lines (a salt and strength, no brand) map straight to the JA product; course length (x 5 days) and SOS lines are priced for the course, not a 30-day month; the rate limit keys on the edge IP, not X-Forwarded-For.",
+  "effect": "Rules-only on the held-out set: correct 80.7% -> 80.3%, found 74.9% -> 74.4%, unsafe 0.3% -> 0.3%. The fixed cases are rare in the synthetic set; each has a unit test (tests/test_core.py)."
+ },
+ {
+  "when": "2026-12-03 v3 on Infriqa",
+  "what": "Re-measured the v1 -> v2 optimisation on the primary host: same v3 image on Infriqa, resolver strategy switched between the tool loop and prefetch, held-out set replayed for each.",
+  "effect": "Prefetch vs loop: p50 3767 -> 2138 ms (-43.2%), cost $0.000618 -> $0.000427 per prescription (-30.9%), 2.08 -> 1.23 model calls per prescription, correct 86.7% -> 87.7%."
+ },
+ {
+  "when": "2026-12-03 10:27-10:49 UTC",
+  "what": "Chaos drill on Infriqa: redeployed with LLM_DISABLED=1 through Infriqa's deploy API, replayed the held-out set, redeployed. Finding: Infriqa keeps environment variables from earlier deploys, so the restore deploy left the model off. Fixed by scripts/release.sh, which now sets LLM_DISABLED=0 on every deploy, and by the canary, which now fails when the answer came from the fallback path.",
+  "effect": "Degraded mode stayed safe: 80.3% correct, unsafe 0.3%, p50 599 ms, $0. Release v3 at 10:49 UTC: canary PASS on both hosts, model path back on (ops/releases.jsonl)."
  }
 ]

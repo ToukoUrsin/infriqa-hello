@@ -33,7 +33,7 @@ function sum(el, s) { kv(el, [["Prescriptions", s.requests], ["Latency p50", ms(
   } else { $("#eval-note").textContent = "No eval results bundled with this version yet."; }
   kv($("#rt"), [["Model", d.llm.model], ["Gateway", d.llm.gateway], ["Strategy", d.llm.strategy], ["Model enabled", d.llm.disabled ? "no (drill)" : (d.llm.configured ? "yes" : "no key")],
     ["Telemetry store", d.telemetry_store], ["Uptime", Math.round(d.uptime_s / 60) + " min"], ["JA list fetched", d.data_dates.ja_list_fetched || "\u2014"], ["Brand prices", "1mg, ~2023"]]);
-  try { const log = await (await fetch("/static/changelog.json")).json();
+  try { const log = await (await fetch("/static/changelog.json?v=20261203f")).json();
     $("#log tbody").replaceChildren(...log.map((r) => h("tr", {}, h("td", {class: "num", style: null}, r.when), h("td", {}, r.what), h("td", {}, r.effect))));
   } catch {}
 })();

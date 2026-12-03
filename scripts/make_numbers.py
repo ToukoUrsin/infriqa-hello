@@ -13,15 +13,20 @@ def row(label, f, version=None):
 
 test = [row("B1: fuzzy salt-name search of the JA list", "test_b1.json"),
         row("B2: LLM alone, whole JA list in the prompt (gpt-6-luna)", "test_b2.json"),
-        row("SameSalt, rules only (LLM off, in-process, no network)", "test_rules.json"),
-        row("SameSalt v1 live: tool loop", "test_live_v1.json", "v1"),
-        row("SameSalt v2 live: prefetch (current)", "test_live_v2.json", "v2"),
-        row("Drill: v2 live with LLM switched off", "test_drill_llm_off.json", "v2"),
-        row("Same v2 image on Infriqa Managed (Azure, eastus)", "test_live_v2_infriqa.json", "v2")]
+        row("SameSalt v2, rules only (LLM off, in-process, no network)", "test_rules.json", "v2"),
+        row("SameSalt v3, rules only (LLM off, in-process, no network)", "test_rules_v3.json", "v3"),
+        row("v1 on Fly.io: tool loop", "test_live_v1.json", "v1"),
+        row("v2 on Fly.io: prefetch", "test_live_v2.json", "v2"),
+        row("Drill, v2 on Fly.io: LLM switched off", "test_drill_llm_off.json", "v2"),
+        row("v2 on Infriqa: prefetch", "test_live_v2_infriqa.json", "v2"),
+        row("v3 on Infriqa: tool loop", "test_live_v3_loop_infriqa.json", "v3"),
+        row("v3 on Infriqa: prefetch (current, primary host)", "test_live_v3_infriqa.json", "v3"),
+        row("Drill, v3 on Infriqa: LLM switched off", "test_drill_infriqa.json", "v3")]
 dev = [row("B1", "b1.json"), row("B2", "b2.json"), row("Rules only", "rules.json"),
        row("v1 live: tool loop", "live_v1_loop.json", "v1"), row("v2 live: prefetch", "live_v2_prefetch.json", "v2")]
 g = {r["file"].split("/")[-1]: r for r in test}
 v1, v2, off = g["test_live_v1.json"], g["test_live_v2.json"], g["test_drill_llm_off.json"]
+v3, v3l, off3, r2, r3 = g["test_live_v3_infriqa.json"], g["test_live_v3_loop_infriqa.json"], g["test_drill_infriqa.json"], g["test_rules.json"], g["test_rules_v3.json"]
 pct = lambda a, b: round(100 * (b - a) / a, 1)
 
 db = sqlite3.connect(os.path.join(ROOT, "data", "catalog.sqlite"))
@@ -38,12 +43,18 @@ import html
 res = agent.run(text=html.unescape(flag_text), strategy="prefetch", source="eval", use_cache=False)
 flag = {"lines": [{"line": i.get("line"), "status": i["status"], "ja_code": (i.get("ja") or {}).get("code")} for i in res["items"]], "total": res["total"]}
 
-out = {"description": "Held-out test set: 300 synthetic, noisy typed prescription lines (60 prescriptions of 5 lines), brands disjoint from the dev set. Gold labels: Claude Opus 5.5 given the full Jan Aushadhi list, blind to every method. correct = recommended JA code is a gold code, or nothing recommended and gold has none. unsafe = shown as SAME with a wrong code. found = SAME/CHECK with a gold code when gold has one. Latency and cost measured against the deployed app (Fly.io, sin; the Infriqa row: Infriqa Managed on Azure eastus) including network from Helsinki.",
+out = {"description": "Held-out test set: 300 synthetic, noisy typed prescription lines (60 prescriptions of 5 lines), brands disjoint from the dev set. Gold labels: Claude Opus 5.5 given the full Jan Aushadhi list, blind to every method. correct = recommended JA code is a gold code, or nothing recommended and gold has none. unsafe = shown as SAME with a wrong code. found = SAME/CHECK with a gold code when gold has one. Latency and cost measured against the deployed app, including network from Helsinki: Infriqa Managed (Azure Container Apps, eastus) is the primary host; rows marked Fly.io ran on the backup host (Fly.io, sin).",
        "rows": test, "dev_rows": dev,
        "v1_to_v2": {"p50_ms": [v1["p50_ms"], v2["p50_ms"], pct(v1["p50_ms"], v2["p50_ms"])], "p95_ms": [v1["p95_ms"], v2["p95_ms"], pct(v1["p95_ms"], v2["p95_ms"])],
                     "cost_per_prescription_usd": [v1["cost_per_prescription_usd"], v2["cost_per_prescription_usd"], pct(v1["cost_per_prescription_usd"], v2["cost_per_prescription_usd"])],
                     "llm_calls_per_prescription": [v1["llm_calls_per_prescription"], v2["llm_calls_per_prescription"]], "correct_pct": [v1["correct_pct"], v2["correct_pct"]]},
        "drill_llm_off": {"correct_pct": off["correct_pct"], "unsafe_pct": off["unsafe_pct"], "p50_ms": off["p50_ms"], "cost_per_prescription_usd": 0.0},
+       "current": {k: v3[k] for k in ("correct_pct", "unsafe_pct", "unsafe_n", "n", "found_when_exists_pct", "p50_ms", "p95_ms", "cost_per_prescription_usd", "llm_calls_per_prescription")},
+       "loop_vs_prefetch_infriqa": {"p50_ms": [v3l["p50_ms"], v3["p50_ms"], pct(v3l["p50_ms"], v3["p50_ms"])], "p95_ms": [v3l["p95_ms"], v3["p95_ms"], pct(v3l["p95_ms"], v3["p95_ms"])],
+                    "cost_per_prescription_usd": [v3l["cost_per_prescription_usd"], v3["cost_per_prescription_usd"], pct(v3l["cost_per_prescription_usd"], v3["cost_per_prescription_usd"])],
+                    "llm_calls_per_prescription": [v3l["llm_calls_per_prescription"], v3["llm_calls_per_prescription"]], "correct_pct": [v3l["correct_pct"], v3["correct_pct"]]},
+       "drill_infriqa": {"correct_pct": off3["correct_pct"], "unsafe_pct": off3["unsafe_pct"], "p50_ms": off3["p50_ms"], "p95_ms": off3["p95_ms"], "cost_per_prescription_usd": 0.0},
+       "rules_v2_to_v3": {"correct_pct": [r2["correct_pct"], r3["correct_pct"]], "unsafe_pct": [r2["unsafe_pct"], r3["unsafe_pct"]], "found_when_exists_pct": [r2["found_when_exists_pct"], r3["found_when_exists_pct"]]},
        "catalog": cat, "flagship": flag}
 json.dump(out, open(os.path.join(ROOT, "numbers.json"), "w"), indent=1)
 
@@ -55,6 +66,9 @@ log = [
  {"when": "2026-12-03 v2", "what": "Cost/latency fix: the first search_brand call for every line now runs before the model call and its results go into the first prompt (prefetch), so most prescriptions need one model round instead of two.", "effect": "Held-out replay: p50 %d -> %d ms (%s%%), cost $%s -> $%s per prescription (%s%%), accuracy %s%% -> %s%%." % (v1["p50_ms"], v2["p50_ms"], out["v1_to_v2"]["p50_ms"][2], v1["cost_per_prescription_usd"], v2["cost_per_prescription_usd"], out["v1_to_v2"]["cost_per_prescription_usd"][2], v1["correct_pct"], v2["correct_pct"])},
  {"when": "2026-12-03 07:04-07:09 UTC", "what": "Chaos drill: LLM switched off in production (LLM_DISABLED=1), held-out set replayed, switch restored, canary re-run.", "effect": "Degraded mode stayed safe: %s%% correct, unsafe %s%%, p50 %d ms, $0. After restore the canary matched all three codes." % (off["correct_pct"], off["unsafe_pct"], off["p50_ms"])},
  {"when": "2026-12-03 07:33", "what": "Second deployment of the same v2 image on Infriqa Managed (Azure Container Apps, eastus), with Infriqa's managed Postgres as the telemetry store. Held-out test replayed against it.", "effect": "Correct %s%%, unsafe %s%%, p50 %d ms, $%s per prescription, against %s%% / %s%% / %d ms on Fly.io." % (g["test_live_v2_infriqa.json"]["correct_pct"], g["test_live_v2_infriqa.json"]["unsafe_pct"], g["test_live_v2_infriqa.json"]["p50_ms"], g["test_live_v2_infriqa.json"]["cost_per_prescription_usd"], v2["correct_pct"], v2["unsafe_pct"], v2["p50_ms"])},
+ {"when": "2026-12-03 v3", "what": "Fixes from a fresh-tester pass: a guard (Checker) turns SAME into CHECK when the typed first word is not the brand's, when the brand has words the line lacks, or when the release type (SR, ER, CR...) differs from what was typed; strengths are read from the composition when the brand name has no number; generic-name lines (a salt and strength, no brand) map straight to the JA product; course length (x 5 days) and SOS lines are priced for the course, not a 30-day month; the rate limit keys on the edge IP, not X-Forwarded-For.", "effect": "Rules-only on the held-out set: correct %s%% -> %s%%, found %s%% -> %s%%, unsafe %s%% -> %s%%. The fixed cases are rare in the synthetic set; each has a unit test (tests/test_core.py)." % (r2["correct_pct"], r3["correct_pct"], r2["found_when_exists_pct"], r3["found_when_exists_pct"], r2["unsafe_pct"], r3["unsafe_pct"])},
+ {"when": "2026-12-03 v3 on Infriqa", "what": "Re-measured the v1 -> v2 optimisation on the primary host: same v3 image on Infriqa, resolver strategy switched between the tool loop and prefetch, held-out set replayed for each.", "effect": "Prefetch vs loop: p50 %d -> %d ms (%s%%), cost $%s -> $%s per prescription (%s%%), %s -> %s model calls per prescription, correct %s%% -> %s%%." % (v3l["p50_ms"], v3["p50_ms"], out["loop_vs_prefetch_infriqa"]["p50_ms"][2], v3l["cost_per_prescription_usd"], v3["cost_per_prescription_usd"], out["loop_vs_prefetch_infriqa"]["cost_per_prescription_usd"][2], v3l["llm_calls_per_prescription"], v3["llm_calls_per_prescription"], v3l["correct_pct"], v3["correct_pct"])},
+ {"when": "2026-12-03 10:27-10:49 UTC", "what": "Chaos drill on Infriqa: redeployed with LLM_DISABLED=1 through Infriqa's deploy API, replayed the held-out set, redeployed. Finding: Infriqa keeps environment variables from earlier deploys, so the restore deploy left the model off. Fixed by scripts/release.sh, which now sets LLM_DISABLED=0 on every deploy, and by the canary, which now fails when the answer came from the fallback path.", "effect": "Degraded mode stayed safe: %s%% correct, unsafe %s%%, p50 %d ms, $0. Release v3 at 10:49 UTC: canary PASS on both hosts, model path back on (ops/releases.jsonl)." % (off3["correct_pct"], off3["unsafe_pct"], off3["p50_ms"])},
 ]
 json.dump(log, open(os.path.join(ROOT, "app", "static", "changelog.json"), "w"), indent=1)
 print(json.dumps({k: out[k] for k in ("v1_to_v2", "drill_llm_off", "catalog", "flagship")}, indent=1))
