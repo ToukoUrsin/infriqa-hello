@@ -124,7 +124,8 @@ def plain_sibling(r):
     if not nt: return None
     for s in db().execute("select * from brand where name like ? and discontinued = 0 and release = 'plain' and id != ? limit 200", (nt[0] + "%", r["id"])):
         st = toks_of(s["name"])
-        if st and st[0] == nt[0] and json.loads(s["salts"]) == json.loads(r["salts"]) and s["form"] == r["form"]:
+        extra = [t for t in st if t not in nt and t not in IGNORABLE_EXTRAS and t not in FORM_WORDS]   # 'Gemer V2' is not a plain 'Gemer 2'
+        if st and st[0] == nt[0] and not extra and json.loads(s["salts"]) == json.loads(r["salts"]) and s["form"] == r["form"]:
             return s
     return None
 
@@ -174,6 +175,19 @@ def brand(i: int):
 
 def ja(code):
     return db().execute("select * from ja_product where drug_code = ?", (code,)).fetchone() if code else None
+
+def salt_typo(q: str):
+    """'Metfromin 500' -> ('metformin 500', ('metfromin', 'metformin')) when the first word is a near-miss of a Jan Aushadhi salt name
+    and is not the first word of any brand. The row is then shown as CHECK with what we read."""
+    from rapidfuzz import fuzz, process
+    tt = [t for t in toks_of(q) if t not in STOP]
+    if not tt or len(tt[0]) < 5 or tt[0] in salt_names(): return None
+    fw = first_words(); import bisect
+    i = bisect.bisect_left(fw, tt[0])
+    if i < len(fw) and fw[i] == tt[0]: return None
+    best = process.extractOne(tt[0], [n for n in salt_names() if " " not in n], scorer=fuzz.ratio, score_cutoff=85)
+    if not best: return None
+    return " ".join([best[0]] + tt[1:]), (tt[0], best[0])
 
 def ja_same_salts(salts):
     """JA products with the same set of salts at any strength (shown as 'other strengths exist', never suggested)."""

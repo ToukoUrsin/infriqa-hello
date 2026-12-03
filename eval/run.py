@@ -40,7 +40,7 @@ def run_app(strategy, url=None):
             for a in range(5):
                 body = {"text": text, "source": os.environ.get("SOURCE", "eval")}
                 if strategy != "default": body["strategy"] = strategy
-                r = httpx.post(url + "/api/match", json=body, timeout=90)
+                r = httpx.post(url + "/api/match", json=body, timeout=90, headers={"x-ops-key": os.environ.get("OPS_KEY", "")})
                 if r.status_code == 429: time.sleep(15); continue
                 break
             res = r.json()

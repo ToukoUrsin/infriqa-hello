@@ -119,3 +119,14 @@ button.linkish:hover{background:none;text-decoration-thickness:2px}
 .saving-if{color:var(--ink-3);font-size:.8125rem}
 .muted{color:var(--ink-3);font-size:.8125rem}
 @media (max-width:640px){.chart td.num:empty{display:none}}
+@media (max-width:640px){
+ .total{grid-template-columns:1fr}
+ .total .fig{text-align:left}
+ .ops main.wrap{overflow-x:auto}
+ .ops .chart{display:table;width:100%;font-size:.8125rem}
+ .ops .chart thead{display:table-header-group}
+ .ops .chart tbody{display:table-row-group}
+ .ops .chart tr{display:table-row}
+ .ops .chart th,.ops .chart td,.ops .chart td.num:empty{display:table-cell;width:auto;padding:6px 4px}
+ .ops .chart td.num::before{content:none}
+}

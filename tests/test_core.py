@@ -80,3 +80,17 @@ def test_dose_extras():
     assert dose.parse("Thyronorm 50 mcg OD empty stomach")[0] == "Thyronorm 50 mcg"
     assert dose.parse("Glycomet 500 1/2-0-1/2")[1] == 1.0
     assert abs(dose.parse("Alendronate 70 once a week")[1] - 1 / 7) < 1e-3
+
+def test_round2_fixes():
+    from app import agent, config, dose
+    config.LLM_DISABLED = True
+    assert dose.parse("Stamlo 5 - 1-0-0") == ("Stamlo 5", 1.0, None)          # spaced dash is not a fourth dose slot
+    assert dose.parse("Pantocid DSR 1-0-0 AC") == ("Pantocid DSR", 1.0, None)
+    assert dose.parse("Telma 40 half tab OD")[1] == 0.5
+    assert dose.parse("Tab. Cortidel 6 Tablet BD")[1] == 2                      # '6 Tablet' is a strength, not a count
+    one = lambda l: agent.run(text=l, source="eval", use_cache=False)["items"][0]
+    it = one("Nexpro 40 1-0-0"); assert (it["status"], it["ja"]["code"]) == ("same", "484")       # PPI tablets are gastro-resistant on both sides
+    it = one("Met XL 50 1-0-0"); assert (it["status"], it["ja"]["code"]) == ("same", "291")       # succinate 47.5 mg = tartrate 50 mg ER
+    it = one("Metfromin 500 BD"); assert it["status"] == "check" and it["ja"]["code"] == "145"   # typo of a salt name: shown, never Same
+    assert one("Warf 5 OD")["status"] == "check"                                                  # narrow therapeutic index
+    assert one("Gemer 2 1-0-0")["status"] == "same"                                               # 'Gemer V2' is not its plain sibling

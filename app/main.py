@@ -1,4 +1,4 @@
-import base64, json, os, re, time, collections, threading
+import base64, hmac, json, os, re, time, collections, threading
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
@@ -66,7 +66,9 @@ def match(body: MatchIn, request: Request):
     elif not (body.text or "").strip():
         return JSONResponse({"error": "Type at least one medicine."}, status_code=400)
     strategy = body.strategy if body.strategy in ("loop", "prefetch") else os.environ.get("LLM_STRATEGY", "prefetch")
-    source = body.source if body.source in ("web", "eval", "replay", "drill", "canary") else "web"
+    key = request.headers.get("x-ops-key", "")
+    tagged = body.source in ("eval", "replay", "drill", "canary") and config.OPS_KEY and hmac.compare_digest(key, config.OPS_KEY)
+    source = body.source if tagged else "web"
     return agent.run(text=body.text, image=body.image, strategy=strategy, source=source, use_cache=source == "web")
 
 @app.get("/api/search")
@@ -85,7 +87,7 @@ def ops():
     return {"version": config.VERSION, "uptime_s": int(time.time() - STARTED), "llm": {"model": config.LLM_MODEL, "configured": bool(config.LLM_API_KEY),
             "disabled": config.LLM_DISABLED, "gateway": config.LLM_BASE_URL.split("/")[2], "strategy": os.environ.get("LLM_STRATEGY", "prefetch")},
             "telemetry_store": "postgres" if telemetry.PG else "sqlite",
-            "live_24h": telemetry.summary(24, "web"), "all_24h": telemetry.summary(24), "data": json.loads(m.get("built_from", "{}")),
+            "live_24h": telemetry.summary(24, "web"), "slo_24h": telemetry.summary(24, "web", config.VERSION), "all_24h": telemetry.summary(24), "data": json.loads(m.get("built_from", "{}")),
             "data_dates": json.loads(m.get("dates", "{}")), "eval": _numbers()}
 
 @app.api_route("/healthz", methods=["GET", "HEAD"])
@@ -105,8 +107,13 @@ def readyz():
 def metrics():
     s = telemetry.summary(1)
     out = []
-    for k in ("requests", "p50_ms", "p95_ms", "error_rate", "fallback_rate", "cache_hit_rate", "cost_per_prescription_usd"):
-        if s.get(k) is not None: out.append(f"samesalt_{k}_1h {s[k]}")
+    help_ = {"requests": "Prescriptions matched in the last hour", "p50_ms": "Median server time per prescription (ms)", "p95_ms": "95th percentile server time (ms)",
+             "error_rate": "Share of requests that failed (unreadable photos excluded)", "photo_unreadable_rate": "Share of requests with a photo we could not read",
+             "fallback_rate": "Share of requests answered by the rules path", "cache_hit_rate": "Share of lines answered from the line cache",
+             "cost_per_prescription_usd": "Model cost per prescription (USD)"}
+    for k, h in help_.items():
+        if s.get(k) is not None:
+            out += [f"# HELP samesalt_{k}_1h {h}", f"# TYPE samesalt_{k}_1h gauge", f'samesalt_{k}_1h{{version="{config.VERSION}"}} {s[k]}']
     return "\n".join(out) + "\n"
 
 @app.api_route("/", methods=["GET", "HEAD"])

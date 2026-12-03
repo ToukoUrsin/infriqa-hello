@@ -60,6 +60,12 @@ def key_of(salts, form, release):
         return None
     return "|".join(sorted(f"{n}@{st}" for n, st in salts)) + f"#{form}#{release}"
 
+MET_ER = {"23.75mg": "25mg", "47.5mg": "50mg", "95mg": "100mg", "190mg": "200mg"}
+def er_metoprolol(salts, rel):
+    """Extended-release metoprolol succinate 47.5 mg is labelled 'equivalent to metoprolol tartrate 50 mg'; Jan Aushadhi names use the 50."""
+    if rel != "modified": return salts
+    return [(n, MET_ER.get(s, s) if n == "metoprolol" else s) for n, s in salts]
+
 def main():
     if os.path.exists(OUT): os.remove(OUT)
     db = sqlite3.connect(OUT)
@@ -87,6 +93,10 @@ def main():
         rel = d.get("release") or "plain"
         if rel == "plain" and re.search(r"metoprolol succinate", src["Generic Name"], re.I):
             rel = "modified"
+        # PPI tablets and capsules are gastro-resistant (IP monographs) whether or not the name says so; same rule as for brands
+        if rel == "plain" and form in ("tablet", "capsule") and salts and all(s[0] in ALWAYS_DELAYED for s in salts):
+            rel = "delayed"
+        salts = er_metoprolol(salts, rel)
         k = key_of(salts, form, rel) if (d.get("is_medicine", True) and ok and price > 0) else None
         n, u = units_in(src["Unit Size"])
         db.execute("insert into ja_product values (?,?,?,?,?,?,?,?,?,?,?)", (code, src["Generic Name"], src["Unit Size"], price, n, u,
@@ -117,6 +127,7 @@ def main():
         # metoprolol succinate exists only as an extended-release product
         if rel == "plain" and re.search(r"metoprolol succinate", full or " ".join(parts), re.I):
             rel = "modified"
+        salts = er_metoprolol(salts, rel)
         k = key_of(salts, form, rel) if parse_ok else None
         match = ja_by_key.get(k, [None])[0] if k else None
         # near: identical salts, strengths and form; brand label says plain, JA product is gastro-resistant (or the reverse).

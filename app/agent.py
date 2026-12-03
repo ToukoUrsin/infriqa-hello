@@ -117,13 +117,18 @@ def match(brand_id, per_day, days):
     elif b["near_code"]:
         res["status"] = "check"
         j = catalog.ja(b["near_code"])
-        res["checks"].append(f"Jan Aushadhi's version is {'gastro-resistant (enteric-coated)' if j['release'] == 'delayed' else 'plain'}; our brand record does not say so. "
-                             "Show the strip to the pharmacist: if it says gastro-resistant / enteric-coated / EC, it is the same.")
+        if j["release"] == "delayed":
+            res["checks"].append("Jan Aushadhi's version is gastro-resistant (enteric-coated); our brand record does not say so. "
+                                 "Show the strip to the pharmacist: if it says gastro-resistant / enteric-coated / EC, it is the same.")
+        else:
+            res["checks"].append("Your brand is gastro-resistant (enteric-coated); the Jan Aushadhi product's name does not say so. "
+                                 "Ask the pharmacist whether the Jan Aushadhi pack is gastro-resistant: only then is it the same.")
     else:
         res["status"] = "none"
         other = catalog.ja_same_salts(salts)
         if other:
-            res["checks"].append("Jan Aushadhi sells these salts only as: " + "; ".join(sorted({o['generic_name'] for o in other})[:3])
+            names = sorted({o["generic_name"] for o in other}, key=lambda n: (len(n), n))
+            res["checks"].append("Jan Aushadhi sells these salts as: " + "; ".join(names[:5]) + (f" (and {len(names) - 5} more)" if len(names) > 5 else "")
                                  + ". Different strength or release: not a switch without your doctor.")
         else:
             res["checks"].append("No Jan Aushadhi product with these salts at this strength, form and release.")
@@ -149,9 +154,12 @@ def price(res, bu, ju, per_day, days):
     res["period_days"] = period
     if per_day == 0:
         res["as_needed"] = True
-        res["checks"].append(f"Taken only when needed, so it is not in the total. Per tablet: {bu:.2f} \u2192 {ju:.2f} rupees.")
+        noun = {"tablet": "tablet", "capsule": "capsule"}.get(((res.get("brand") or {}).get("form") or "").split(" ")[0], "unit")
+        res["checks"].append(f"Taken only when needed, so it is not in the total. Per {noun}: {bu:.2f} \u2192 {ju:.2f} rupees.")
         return
     d = per_day if per_day is not None else 1
+    if d > 4:
+        res["checks"].append(f"That is {d:g} a day, more than usual for one medicine. Check the dose you typed.")
     res["per_day"] = d; res["per_day_assumed"] = per_day is None
     res["monthly_brand_inr"] = round(bu * d * period, 2); res["monthly_ja_inr"] = round(ju * d * period, 2)
     if ju >= bu:
@@ -162,13 +170,15 @@ def price(res, bu, ju, per_day, days):
     res["saving_pct"] = round(100 * (bu - ju) / bu) if bu else None
 
 REL_WORDS = {"sr", "er", "xr", "pr", "cr", "mr", "xl", "cd"}
+NTI = {"warfarin", "acenocoumarol", "phenytoin", "levothyroxine", "thyroxine", "carbamazepine", "lithium", "digoxin", "tacrolimus",
+       "cyclosporine", "ciclosporin", "sodium valproate", "valproic acid", "divalproex", "theophylline"}
 
 def guard(res, query):
     """Checker rules applied to every resolution (model, cache or rules) before a line can be shown as Same.
     1 name: the typed brand word must be the brand's own first word (else we say what we read it as).
     2 variants: the brand name may not add variant words, and the line may not have words the brand lacks.
     3 release: a plain line never becomes a modified-release product when a plain one of the same brand exists, and an SR line never a plain one."""
-    if res.get("status") != "same": return res
+    if not res.get("brand"): return res
     b = catalog.brand(res["brand"]["id"])
     qt, _ = catalog.query_tokens(query)
     nt = catalog.toks_of(b["name"])
@@ -187,8 +197,10 @@ def guard(res, query):
             why.append(f"{b['name']} is a slow-release product, and {sib['name']} is a plain one. You did not type SR/ER/XR, so check which one your strip is.")
     if typed_rel and b["release"] == "plain":
         why.append(f"You typed {typed_rel[0].upper()}, but {b['name']} is a plain-release product. Check the strip.")
+    if res.get("status") in ("same", "check") and any(n in NTI for n, _ in json.loads(b["salts"])):
+        why.append("Narrow-therapeutic-index medicine: small differences between brands can matter. Switch only with your doctor's OK, then stay on one brand.")
     if why:
-        res["status"] = "check"
+        if res.get("status") == "same": res["status"] = "check"
         res["checks"] = [c for c in res["checks"] if not c.startswith("Same salts")] + why
     return res
 
@@ -199,6 +211,8 @@ def match_generic(j, per_day, days):
                   "unit_price_inr": unit_price(j["mrp"], j["units"]), "group": j["group_name"]},
            "checks": [f"You typed a generic name. Jan Aushadhi sells exactly these salts and strengths as a {'slow-release ' if j['release'] == 'modified' else ''}{j['form']}. "
                       "No brand price, so no saving is shown."]}
+    if any(n in NTI for n, _ in json.loads(j["salts"])):
+        res["checks"].append("Narrow-therapeutic-index medicine: once on one maker's product, stay on it; ask your doctor before switching.")
     return res
 
 def run(text=None, image=None, strategy="prefetch", source="web", use_cache=True):
@@ -216,8 +230,14 @@ def run(text=None, image=None, strategy="prefetch", source="web", use_cache=True
         resolved = {}
         todo = []
         generic = {}
+        typo = {}
         for i, q in enumerate(queries):
             g = catalog.ja_generic(q)
+            if g is None:
+                fixed = catalog.salt_typo(q)
+                if fixed:
+                    g = catalog.ja_generic(fixed[0])
+                    if g is not None: typo[i] = fixed[1]
             if g is not None:
                 generic[i] = g; continue
             hit = telemetry.cache_get(norm_key(q)) if use_cache else None
@@ -244,6 +264,8 @@ def run(text=None, image=None, strategy="prefetch", source="web", use_cache=True
             it = {"line": line, "query": queries[i], "per_day": parsed[i][1], "days": parsed[i][2], "why": why}
             if i in generic:
                 it.update(match_generic(generic[i], parsed[i][1], parsed[i][2])); it["why"] = "generic name: salts and strengths matched directly"
+                if i in typo:
+                    it["status"] = "check"; it["checks"].insert(0, f"We read \u201c{typo[i][0]}\u201d as {typo[i][1]}. If that is not what the prescription says, this row is not your medicine.")
             elif bid:
                 it.update(guard(match(bid, parsed[i][1], parsed[i][2]), queries[i]))
             else:
@@ -256,7 +278,7 @@ def run(text=None, image=None, strategy="prefetch", source="web", use_cache=True
         total["monthly_saving_inr"] = round(total["monthly_brand_inr"] - total["monthly_ja_inr"], 2)
         out = {"id": rid, "items": items, "total": total, "skipped": skipped}
     except Exception as e:  # noqa: BLE001 — every failure is recorded and shown, never a stack trace
-        error = type(e).__name__; out = {"id": rid, "items": [], "error": "Could not read this prescription. Try typing the lines."}
+        error = ("photo:" if image else "") + type(e).__name__; out = {"id": rid, "items": [], "error": "Could not read this prescription. Try typing the lines."}
     ms = int((time.time() - t0) * 1000)
     out.update(trace=trace, ms=ms, mode="fallback (rules only)" if fallback else ("llm" if usage["llm_calls"] else "cache"),
                cost_usd=round(usage["cost"], 6), version=config.VERSION)

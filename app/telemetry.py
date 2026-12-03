@@ -71,18 +71,20 @@ def pct(xs, p):
     xs = sorted(xs); i = min(len(xs) - 1, max(0, int(round(p / 100 * (len(xs) - 1)))))
     return xs[i]
 
-def summary(hours=24, source=None):
+def summary(hours=24, source=None, version=None):
     since = time.time() - hours * 3600
     sql = "select latency_ms, lines, cost_usd, cache_hits, fallback, error, llm_calls, version, strategy, same, chk, none_, unresolved, source from req where ts > ?"
     args = [since]
     if source: sql += " and source = ?"; args.append(source)
+    if version: sql += " and version = ?"; args.append(version)
     rows = execute(sql, args).fetchall()
     n = len(rows); lat = [r[0] for r in rows if r[0] is not None]; lines = sum(r[1] or 0 for r in rows)
     by = {}
     for r in rows:
         k = f"{r[7]} / {r[8]} / {r[13] or 'web'}"; by.setdefault(k, []).append(r)
     return {"window_h": hours, "requests": n, "p50_ms": pct(lat, 50), "p95_ms": pct(lat, 95),
-            "error_rate": (sum(1 for r in rows if r[5]) / n) if n else None,
+            "error_rate": (sum(1 for r in rows if r[5] and not str(r[5]).startswith("photo:")) / n) if n else None,
+            "photo_unreadable_rate": (sum(1 for r in rows if r[5] and str(r[5]).startswith("photo:")) / n) if n else None,
             "fallback_rate": (sum(1 for r in rows if r[4]) / n) if n else None,
             "cache_hit_rate": (sum(r[3] or 0 for r in rows) / lines) if lines else None,
             "cost_per_prescription_usd": (sum(r[2] or 0 for r in rows) / n) if n else None,

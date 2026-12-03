@@ -58,6 +58,7 @@ $("#rx").addEventListener("submit", async (e) => {
       return showError(d.error || (r.status === 422 ? "That is too long. Type up to 2,000 characters (about 15 medicines)." : "Something went wrong. Try again."));
     }
     render(d);
+    if (photo && (d.items || []).length) { $("#rx-text").value = d.items.map((x) => x.line).join("\n"); $("#example-note").textContent = "Lines read from the photo. To run them as typed text, remove the photo."; }
     if (!photo) try { sessionStorage.setItem(SAVED, JSON.stringify({text: $("#rx-text").value, d})); } catch (_) {}
   } catch { $("#result").hidden = true; showError("Network problem. Check your connection and try again."); }
   finally { busy = false; btn.disabled = false; btn.textContent = "Find Jan Aushadhi equivalents"; }
@@ -99,7 +100,12 @@ function render(d) {
     tot.append(h("span", {class: "lbl"}, lbl), h("span", {class: "fig"}, h("span", {class: "strike"}, inr(t.monthly_brand_inr)), " \u2192 ", inr(t.monthly_ja_inr)),
       h("span", {class: "lbl"}, "You save"), h("span", {class: "big"}, inr(t.monthly_saving_inr) + " (" + pct + "%)"),
       h("span", {class: "sm"}, "Brand prices are 1mg list prices from around 2023; Jan Aushadhi MRPs are current. Lines marked Check, as-needed lines and lines where Jan Aushadhi is not cheaper are not counted."));
-  } else { tot.append(h("span", {class: "sm"}, "No line has an exact Jan Aushadhi equivalent, so there is no saving to show.")); }
+  } else {
+    const its = d.items || [], same = its.filter((x) => x.status === "same");
+    tot.append(h("span", {class: "sm"}, same.length && same.every((x) => x.generic) ? "These lines are already generic names, so there is no brand price to compare. Ask for them by name at a Kendra; the Jan Aushadhi price is shown per unit."
+      : same.length ? "The lines marked Same have no brand price to compare here (generic names, as-needed lines, or Jan Aushadhi is not cheaper), so there is no total."
+      : "No line has an exact Jan Aushadhi equivalent, so there is no saving to show."));
+  }
   $("#result-meta").textContent = (d.ms / 1000).toFixed(1) + " s \u00b7 " + d.mode + (d.cost_usd ? " \u00b7 $" + d.cost_usd.toFixed(4) + " model cost" : "");
   $("#trace").textContent = (d.trace || []).map((s) => JSON.stringify(s)).join("\n");
   $("#result").hidden = false;

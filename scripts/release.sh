@@ -17,8 +17,10 @@ echo "gate passed: rules-only correct/unsafe % = $GATE"
 
 # Infriqa Managed (primary): POST the deploy, then poll until the pipeline reports COMPLETED.
 # Infriqa keeps env vars from earlier deploys, so the drill switch is reset explicitly (LLM_DISABLED=0).
+# OPS_KEY (from the environment) lets replays, drills and the canary tag their traffic; without it every request counts as web traffic.
+BODY=$(python -I -c 'import json,os; print(json.dumps({"projectName":"infriqa-hello","environment":"dev","planId":"host_free","plan_id":"host_free","envVars":{"NODE_ENV":"production","PORT":"8080","LLM_DISABLED":"0","OPS_KEY":os.environ["OPS_KEY"]}}))')
 CORR=$(curl -fsS -X POST https://infriqa.ai/api/deploy-infriqa -H "Authorization: Bearer $INFRIQA_TOKEN" -H 'Content-Type: application/json' \
-  -d '{"projectName":"infriqa-hello","environment":"dev","planId":"host_free","plan_id":"host_free","envVars":{"NODE_ENV":"production","PORT":"8080","LLM_DISABLED":"0"}}' \
+  -d "$BODY" \
   | python -I -c "import json,sys; print(json.load(sys.stdin)['correlation_id'])")
 for i in $(seq 1 60); do
   S=$(curl -fsS "https://infriqa.ai/api/deploy-infriqa/status/$CORR" -H "Authorization: Bearer $INFRIQA_TOKEN" | tr -d '\\')
