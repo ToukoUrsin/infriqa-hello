@@ -126,6 +126,7 @@ The held-out test was replayed against the Infriqa deployment as well: 87.7% cor
 Notes from using it, kept as they happened:
 - The app is named `infriqa-hello` because the Free plan allows one active managed app. I first deployed a test app under that name and could not delete it: there is no delete button, and the delete endpoint returned a server error. So the test app's repo, `ToukoUrsin/infriqa-hello`, is now a mirror of this repository, and the app was rebuilt from it.
 - App Intelligence detected the stack as Node.js and listed `NODE_ENV` and `PORT` as missing secrets. The app is Python, and those findings don't apply. After that scan, deploys were refused until both had values, so `NODE_ENV=production` (unused) and `PORT=8080` (what the Dockerfile listens on) are set. Its "plaintext secret" finding is about the `DATABASE_URL` that Infriqa injects itself.
+- Infriqa's edge adds two inline scripts and a Google Analytics tag to the HTML it serves. The app's CSP (`script-src 'self'`) blocks all three, so nothing third-party runs on the page on either host.
 - Infriqa's runtime log stream says it is "not available in this release", so runtime monitoring relies on the app's own `/ops`, `/metrics` and the canary.
 - Fly.io is still the primary host for the measurements, because the v1 → v2 comparison and the chaos drill were run there first.
 
