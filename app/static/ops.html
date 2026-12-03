@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SameSalt: live operations</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body class="ops">
+<header class="chart-head"><div class="wrap head-row">
+  <p class="brand"><a href="/" class="home">Same<span>Salt</span></a></p>
+  <nav class="head-meta" aria-label="Site"><span id="ver"></span><a href="/">Back to the tool</a><a href="/metrics">/metrics</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="lede single">
+    <div><h1>Live operations</h1>
+    <p>Real numbers from this deployment, read from the telemetry store on every page load. Nothing here is typed in by hand except the dated change log.</p></div>
+  </div>
+  <h2>Real visitors, last 24 hours</h2>
+  <dl class="kv" id="live"></dl>
+  <h2>All traffic, last 24 hours (visitors, eval replays and drills)</h2>
+  <dl class="kv" id="all"></dl>
+  <h2>Accuracy of the deployed matcher</h2>
+  <p class="note" id="eval-note"></p>
+  <table class="chart" id="eval"><thead><tr><th>Method</th><th class="num">Correct</th><th class="num">Unsafe</th><th class="num">Found when one exists</th><th class="num">Cost / prescription</th><th class="num">p50</th></tr></thead><tbody></tbody></table>
+  <h2>By version and strategy (24 h)</h2>
+  <table class="chart" id="ver-t"><thead><tr><th>Version / strategy</th><th class="num">Requests</th><th class="num">p50</th><th class="num">p95</th></tr></thead><tbody></tbody></table>
+  <h2>Change log</h2>
+  <table class="chart" id="log"><thead><tr><th>When (UTC)</th><th>What changed</th><th>Measured effect</th></tr></thead><tbody></tbody></table>
+  <h2>Runtime</h2>
+  <dl class="kv" id="rt"></dl>
+</main>
+<footer class="wrap"><div><h3>How these are computed</h3><p>Latency is server time per prescription. Cost is the model's token usage priced at list price. Accuracy is the eval in the repository, replayed against this deployment.</p></div><div></div><div><h3>Source</h3><p><a href="https://github.com/ToukoUrsin/samesalt">github.com/ToukoUrsin/samesalt</a></p></div></footer>
+<script src="/static/ops.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.git
+data/catalog.sqlite
+data/raw/indian_medicine_data.csv
+eval
+tests
+scripts
+**/__pycache__
+*.md
+!README.md

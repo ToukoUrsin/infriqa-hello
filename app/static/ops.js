@@ -1,0 +1,27 @@
+"use strict";
+const $ = (s) => document.querySelector(s);
+function h(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) if (v != null) e.setAttribute(k === "class" ? "class" : k, v);
+  for (const k of kids.flat(Infinity)) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k))); return e; }
+const ms = (v) => v == null ? "\u2014" : (v >= 1000 ? (v / 1000).toFixed(2) + " s" : v + " ms");
+const pc = (v) => v == null ? "\u2014" : (100 * v).toFixed(1) + "%";
+const usd = (v) => v == null ? "\u2014" : "$" + Number(v).toFixed(5);
+function kv(el, pairs) { el.replaceChildren(...pairs.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))); }
+function sum(el, s) { kv(el, [["Prescriptions", s.requests], ["Latency p50", ms(s.p50_ms)], ["Latency p95", ms(s.p95_ms)], ["Errors", pc(s.error_rate)],
+  ["Fallback to rules", pc(s.fallback_rate)], ["Cache hits / line", pc(s.cache_hit_rate)], ["Model cost / prescription", usd(s.cost_per_prescription_usd)], ["Model calls / prescription", s.llm_calls_per_prescription == null ? "\u2014" : s.llm_calls_per_prescription.toFixed(2)]]); }
+(async () => {
+  const d = await (await fetch("/api/ops")).json();
+  $("#ver").textContent = "version " + d.version;
+  sum($("#live"), d.live_24h); sum($("#all"), d.all_24h);
+  const tb = $("#ver-t tbody"); tb.replaceChildren(...Object.entries(d.all_24h.by_version || {}).map(([k, v]) => h("tr", {}, h("td", {}, k), h("td", {class: "num"}, v.n), h("td", {class: "num"}, ms(v.p50_ms)), h("td", {class: "num"}, ms(v.p95_ms)))));
+  const e = d.eval;
+  if (e) {
+    $("#eval-note").textContent = e.description || "";
+    $("#eval tbody").replaceChildren(...(e.rows || []).map((r) => h("tr", {}, h("td", {}, r.method), h("td", {class: "num"}, r.correct_pct + "%"), h("td", {class: "num"}, r.unsafe_pct + "%"),
+      h("td", {class: "num"}, r.found_when_exists_pct + "%"), h("td", {class: "num"}, r.cost_per_prescription_usd == null ? "\u2014" : usd(r.cost_per_prescription_usd)), h("td", {class: "num"}, ms(r.p50_ms)))));
+  } else { $("#eval-note").textContent = "No eval results bundled with this version yet."; }
+  kv($("#rt"), [["Model", d.llm.model], ["Gateway", d.llm.gateway], ["Strategy", d.llm.strategy], ["Model enabled", d.llm.disabled ? "no (drill)" : (d.llm.configured ? "yes" : "no key")],
+    ["Telemetry store", d.telemetry_store], ["Uptime", Math.round(d.uptime_s / 60) + " min"], ["JA list fetched", d.data_dates.ja_list_fetched || "\u2014"], ["Brand prices", "1mg, ~2023"]]);
+  try { const log = await (await fetch("/static/changelog.json")).json();
+    $("#log tbody").replaceChildren(...log.map((r) => h("tr", {}, h("td", {class: "num", style: null}, r.when), h("td", {}, r.what), h("td", {}, r.effect))));
+  } catch {}
+})();

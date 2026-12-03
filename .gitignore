@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/catalog.sqlite
+data/raw/indian_medicine_data.csv
+.env
+.venv/
+.pytest_cache/

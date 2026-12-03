@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SameSalt: your prescription at Jan Aushadhi prices</title>
+<meta name="description" content="Type or photograph an Indian prescription. SameSalt finds the Jan Aushadhi generic with the same salt, strength, form and release, and what you save each month.">
+<link rel="preload" href="/static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="chart-head"><div class="wrap head-row">
+  <p class="brand">Same<span>Salt</span></p>
+  <nav class="head-meta" aria-label="Site"><span id="data-date">Jan Aushadhi list: official, fetched 3 Dec 2026</span><a href="/ops">Live operations</a><a href="https://github.com/ToukoUrsin/samesalt" id="repo-link">Source</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="lede">
+    <div>
+      <h1>Your prescription, at Jan Aushadhi prices.</h1>
+      <p>Type the medicines as the doctor wrote them, or add a photo. SameSalt finds the government Jan Aushadhi generic with the same salts, strength, dosage form and release, and shows what you save each month.</p>
+      <p>It never suggests a different strength or release. That stays your doctor's call.</p>
+    </div>
+    <div class="legend" aria-label="What the results mean">
+      <div><span><span class="stamp same">Same</span></span><span>Same salts, strengths, form and release. Ask for it by name at any Jan Aushadhi Kendra.</span></div>
+      <div><span><span class="stamp check">Check</span></span><span>Probably the same; one detail needs a look at your strip first. We say which.</span></div>
+      <div><span><span class="stamp none">No match</span></span><span>Jan Aushadhi has no exact equivalent. Keep your brand.</span></div>
+    </div>
+  </div>
+
+  <form class="rx" id="rx" autocomplete="off">
+    <div class="rx-bar"><label for="rx-text">Prescription, one medicine per line</label><span id="example-note">Example filled in. Replace it with yours.</span></div>
+    <textarea id="rx-text" name="text" spellcheck="false" maxlength="2000">Glycomet GP 2  1-0-1  x 30 days
+Telma 40  1-0-0
+Rosuvas 10  0-0-1
+Ecosprin 75  0-1-0
+Pan 40  OD before breakfast</textarea>
+    <div class="photo-preview" id="photo-preview" aria-live="polite"><img alt="" id="photo-img"><span id="photo-name"></span><button type="button" id="photo-clear">Remove photo</button></div>
+    <div class="rx-actions">
+      <button class="primary" type="submit" id="go">Find Jan Aushadhi equivalents</button>
+      <label class="btn" for="photo" tabindex="0" id="photo-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo of prescription</label>
+      <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" capture="environment">
+      <span class="hint">Doses like 1-0-1, BD or OD set the monthly count. Photos are read once and never stored.</span>
+    </div>
+  </form>
+  <div id="error" class="err" role="alert" hidden></div>
+
+  <section class="result" id="result" aria-live="polite" hidden>
+    <div class="result-head"><h2>Your chart</h2><span class="result-meta" id="result-meta"></span></div>
+    <table class="chart">
+      <thead><tr><th>#</th><th>On your prescription</th><th>Jan Aushadhi equivalent</th><th>Status</th><th class="num">Per unit</th><th class="num">Per month</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="total" id="total"></div>
+    <details class="trace"><summary>How the agent decided</summary><pre id="trace"></pre></details>
+  </section>
+</main>
+<footer class="wrap">
+  <div><h3>Sources</h3><p>Jan Aushadhi products and MRPs: the official PMBJP product list (janaushadhi.gov.in), fetched 3 Dec 2026.</p><p>Brand names, compositions and prices: Indian Medicine Dataset (MIT), scraped from 1mg around 2023. Brand prices may have changed.</p></div>
+  <div><h3>Before you switch</h3><p>Show this chart and your strip to the pharmacist. Not medical advice. Do not change a dose or stop a medicine without your doctor.</p><p><a href="https://janaushadhi.gov.in/KendraDetails.aspx" rel="noopener">Find a Jan Aushadhi Kendra</a></p></div>
+  <div><h3>About</h3><p>Built by Touko Ursin with AI agents (Claude). Typed lines are logged without any account or IP address to measure quality; photos are never stored.</p><p><a href="/ops">Live latency, cost and accuracy</a></p></div>
+</footer>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

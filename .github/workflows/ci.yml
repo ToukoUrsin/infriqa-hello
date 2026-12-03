@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pytest
+      - name: Build catalogue from committed sources
+        run: |
+          gunzip -k data/raw/indian_medicine_data.csv.gz
+          python -I pipeline/build_catalog.py data/raw/janaushadhi_products_2026-12-03.csv data/build/ja_structured.jsonl data/raw/indian_medicine_data.csv data/catalog.sqlite
+      - run: python -m pytest -q tests
+      - name: Eval gate (rules path, no model key needed)
+        run: |
+          python -I eval/run.py rules /tmp/rules.json > /tmp/rules.txt; cat /tmp/rules.txt
+          python -I -c "import json; s=json.load(open('/tmp/rules.json'))['summary']; assert s['correct_pct'] >= 78 and s['unsafe_pct'] <= 1.5, s"
