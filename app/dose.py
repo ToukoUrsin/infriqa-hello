@@ -8,10 +8,15 @@ def parse(line: str):
     """Return (query_text, per_day or None, days or None)."""
     s = " " + line.strip() + " "
     per_day = None
-    m = re.search(r"\s(\d(?:\.\d)?|½)\s*-\s*(\d(?:\.\d)?|½)\s*-\s*(\d(?:\.\d)?|½)(?:\s*-\s*(\d(?:\.\d)?|½))?(?=\s|$|[,;])", s)
+    N = r"(\d(?:\.\d)?|½|1/2)"
+    m = re.search(r"\s" + N + r"\s*-\s*" + N + r"\s*-\s*" + N + r"(?:\s*-\s*" + N + r")?(?=\s|$|[,;])", s)
+    w = re.search(r"\b(once\s+(?:a|every|per)\s+week|once\s+weekly|weekly|1\s*/\s*week)\b", s, re.I)
     if m:
-        per_day = sum(0.5 if g == "½" else float(g) for g in m.groups() if g)
+        per_day = sum(0.5 if g in ("½", "1/2") else float(g) for g in m.groups() if g)
         s = s[:m.start()] + " " + s[m.end():]
+    elif w:
+        per_day = round(1 / 7, 4)
+        s = s[:w.start()] + " " + s[w.end():]
     else:
         m = re.search(r"\b(od|qd|hs|bd|bid|tds|tid|qid|qds|sos|stat|once|twice|thrice)\b(?:\s+(?:a\s+)?(?:daily|day))?", s, re.I)
         if m:
@@ -29,5 +34,6 @@ def parse(line: str):
     if pre:
         p = pre.group(1).lower()[0]
         s = s[pre.end():] + " " + {"t": "tablet", "c": "capsule", "s": "syrup", "i": "injection"}[p]
-    s = re.sub(r"\b(after|before)\s+(food|meals?|breakfast|dinner|lunch)\b|\b(daily|morning|night|at bedtime)\b", " ", s, flags=re.I)
+    s = re.sub(r"\b(after|before|with)\s+(food|meals?|breakfast|dinner|lunch|milk|water)\b|\b(on\s+)?empty\s+stomach\b|\bat\s+(night|bedtime)\b"
+               r"|\b(daily|morning|night|evening|bedtime|continue|cont)\b|\bif\s+needed\b|\bas\s+needed\b|\bprn\b", " ", s, flags=re.I)
     return re.sub(r"\s+", " ", s).strip(" ,;-"), per_day, days

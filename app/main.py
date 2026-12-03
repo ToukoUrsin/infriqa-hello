@@ -18,15 +18,20 @@ def warm():
     except Exception:
         pass
 
-CSP = ("default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; "
-       "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+# script-src is limited to our own /static/ path, not the whole origin: hosting edges can inject same-origin script tags
+# (Infriqa's edge adds a Google tag served from its own path), and 'self' would let those run.
+def csp(request: Request):
+    host = re.sub(r"[^A-Za-z0-9.:-]", "", request.headers.get("x-forwarded-host") or request.headers.get("host") or "")
+    scripts = f"{host}/static/" if host else "'self'"
+    return ("default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src " + scripts + "; connect-src 'self'; "
+            "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
 
 @app.middleware("http")
 async def headers(request: Request, call_next):
     if request.method == "POST" and int(request.headers.get("content-length") or 0) > 6_000_000:
         return JSONResponse({"error": "too large"}, status_code=413)
     r = await call_next(request)
-    r.headers["Content-Security-Policy"] = CSP
+    r.headers["Content-Security-Policy"] = csp(request)
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["Referrer-Policy"] = "no-referrer"
     r.headers["Permissions-Policy"] = "camera=(self), microphone=(), geolocation=()"
@@ -34,7 +39,8 @@ async def headers(request: Request, call_next):
 
 _hits = collections.defaultdict(collections.deque); _hl = threading.Lock()
 def limited(request: Request):
-    ip = (request.headers.get("fly-client-ip") or request.headers.get("x-forwarded-for", "").split(",")[0] or request.client.host or "?").strip()
+    # only headers the edge sets itself (Cloudflare on Infriqa, Fly's proxy on Fly); a client-supplied X-Forwarded-For is ignored
+    ip = (request.headers.get("cf-connecting-ip") or request.headers.get("fly-client-ip") or (request.client.host if request.client else "") or "?").strip()
     now = time.time()
     with _hl:
         q = _hits[ip]
@@ -52,7 +58,7 @@ class MatchIn(BaseModel):
 @app.post("/api/match")
 def match(body: MatchIn, request: Request):
     if limited(request):
-        return JSONResponse({"error": "Too many requests. Try again in a minute."}, status_code=429)
+        return JSONResponse({"error": "Too many requests. Try again in a minute."}, status_code=429, headers={"Retry-After": "60"})
     if body.image:
         m = re.match(r"^data:image/(jpeg|png|webp);base64,", body.image)
         if not m or len(base64.b64decode(body.image[m.end():][:8].ljust(8, "="), validate=False)) == 0 or len(body.image) * 3 / 4 > config.MAX_IMAGE_BYTES:
@@ -82,11 +88,11 @@ def ops():
             "live_24h": telemetry.summary(24, "web"), "all_24h": telemetry.summary(24), "data": json.loads(m.get("built_from", "{}")),
             "data_dates": json.loads(m.get("dates", "{}")), "eval": _numbers()}
 
-@app.get("/healthz")
+@app.api_route("/healthz", methods=["GET", "HEAD"])
 def healthz():
     return {"ok": True}
 
-@app.get("/readyz")
+@app.api_route("/readyz", methods=["GET", "HEAD"])
 def readyz():
     try:
         n = catalog.db().execute("select count(*) from ja_product").fetchone()[0]
@@ -103,11 +109,11 @@ def metrics():
         if s.get(k) is not None: out.append(f"samesalt_{k}_1h {s[k]}")
     return "\n".join(out) + "\n"
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def index():
     return FileResponse(os.path.join(STATIC, "index.html"))
 
-@app.get("/ops")
+@app.api_route("/ops", methods=["GET", "HEAD"])
 def ops_page():
     return FileResponse(os.path.join(STATIC, "ops.html"))
 

@@ -10,6 +10,6 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "")             # Postgres (Infriq
 TELEMETRY_SQLITE = os.environ.get("TELEMETRY_SQLITE", "/tmp/samesalt-telemetry.sqlite")
 # gpt-6-luna list prices, USD per token (relay README, checked 2026-12-01)
 PRICE_IN, PRICE_CACHED, PRICE_WRITE, PRICE_OUT = 0.10e-6, 0.01e-6, 0.125e-6, 0.50e-6
-RATE_PER_MIN = int(os.environ.get("RATE_PER_MIN", "20"))
+RATE_PER_MIN = int(os.environ.get("RATE_PER_MIN", "30"))
 MAX_LINES = 15
 MAX_IMAGE_BYTES = 4_000_000

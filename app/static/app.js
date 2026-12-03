@@ -8,14 +8,15 @@ function h(tag, attrs, ...kids) {
   return e;
 }
 const LABEL = {same: "Same", check: "Check", none: "No match", unresolved: "Not found"};
-let photo = null;
+let photo = null; let busy = false;
+const SAVED = "samesalt:last";
 
 $("#rx-text").addEventListener("input", () => { $("#example-note").textContent = ""; }, {once: true});
 $("#photo-btn").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#photo").click(); } });
 $("#photo").addEventListener("change", async (e) => {
   const f = e.target.files[0]; if (!f) return;
   if (f.size > 12e6) return showError("That photo is over 12 MB. Try a smaller one.");
-  photo = await shrink(f);
+  try { photo = await shrink(f); showError(""); } catch (_) { photo = null; e.target.value = ""; return showError("That file is not a photo we can read. Use a JPEG, PNG or WebP image."); }
   $("#photo-img").src = photo; $("#photo-name").textContent = "Photo added: the agent reads the medicine lines from it instead of the text.";
   $("#photo-preview").classList.add("on");
 });
@@ -44,18 +45,22 @@ function skeleton(n) {
 }
 
 $("#rx").addEventListener("submit", async (e) => {
-  e.preventDefault(); showError("");
+  e.preventDefault(); if (busy) return; showError("");
   const text = $("#rx-text").value.trim();
-  if (!text && !photo) return showError("Type at least one medicine, or add a photo.");
-  const btn = $("#go"); btn.disabled = true; btn.textContent = "Matching\u2026";
+  if (!text && !photo) { $("#result").hidden = true; return showError("Type at least one medicine, or add a photo."); }
+  busy = true; const btn = $("#go"); btn.disabled = true; btn.textContent = "Matching\u2026";
   skeleton(Math.max(1, Math.min(8, photo ? 4 : text.split(/\n/).filter(Boolean).length)));
   try {
     const r = await fetch("/api/match", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(photo ? {image: photo} : {text})});
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || d.error) { $("#result").hidden = true; return showError(d.error || "Something went wrong. Try again."); }
+    if (!r.ok || d.error) {
+      $("#result").hidden = true;
+      return showError(d.error || (r.status === 422 ? "That is too long. Type up to 2,000 characters (about 15 medicines)." : "Something went wrong. Try again."));
+    }
     render(d);
+    if (!photo) try { sessionStorage.setItem(SAVED, JSON.stringify({text: $("#rx-text").value, d})); } catch (_) {}
   } catch { $("#result").hidden = true; showError("Network problem. Check your connection and try again."); }
-  finally { btn.disabled = false; btn.textContent = "Find Jan Aushadhi equivalents"; }
+  finally { busy = false; btn.disabled = false; btn.textContent = "Find Jan Aushadhi equivalents"; }
 });
 
 function render(d) {
@@ -64,30 +69,46 @@ function render(d) {
   d.items.forEach((it, i) => {
     const b = it.brand, j = it.ja;
     const sub = (it.checks || []).length || it.per_day_assumed;
+    const money = it.monthly_saving_inr != null
+      ? (it.status === "same" ? h("span", {class: "saving"}, "save " + inr(it.monthly_saving_inr)) : h("span", {class: "saving-if"}, "if same: " + inr(it.monthly_saving_inr)))
+      : it.as_needed ? h("span", {class: "muted"}, "as needed") : it.not_cheaper ? h("span", {class: "muted"}, "not cheaper") : null;
     tb.append(h("tr", {class: "row" + (sub ? " has-sub" : "")},
       h("td", {class: "idx"}, String(i + 1)),
       h("td", {class: "c-brand"}, b ? h("div", {class: "prod"}, b.name) : h("div", {class: "prod"}, it.query || it.line),
-        b ? h("div", {class: "comp"}, b.composition) : null, h("div", {class: "line-typed"}, "typed: " + it.line)),
+        b ? h("div", {class: "comp"}, b.composition) : it.generic ? h("div", {class: "comp"}, "generic name") : null, h("div", {class: "line-typed"}, "typed: " + it.line)),
       h("td", {class: "c-ja"}, j ? [h("div", {class: "prod"}, j.name), h("div", {class: "comp"}, "Drug code " + j.code + " \u00b7 pack " + j.pack + " \u00b7 MRP " + inr(j.mrp_inr))]
-        : h("div", {class: "comp"}, it.status === "unresolved" ? "We could not tell which brand this is. Check the spelling." : "\u2014")),
+        : h("div", {class: "comp"}, it.status === "unresolved" ? "Not found in our brand list (about 254,000 names from around 2023), or we could not tell which brand it is. Check the spelling." : "\u2014")),
       h("td", {class: "c-status"}, h("span", {class: "stamp " + it.status}, LABEL[it.status] || it.status)),
-      h("td", {class: "num c-unit", "data-l": "Per unit"}, b && b.unit_price_inr != null ? [h("span", {class: j ? "strike" : ""}, inr(b.unit_price_inr)), j && j.unit_price_inr != null ? [" ", h("span", {}, inr(j.unit_price_inr))] : null] : ""),
-      h("td", {class: "num c-month", "data-l": "Per month"}, it.monthly_saving_inr != null ? h("span", {class: "saving"}, "save " + inr(it.monthly_saving_inr)) : "")));
+      h("td", {class: "num c-unit", "data-l": "Per unit"}, b && b.unit_price_inr != null ? [h("span", {class: j ? "strike" : ""}, inr(b.unit_price_inr)), j && j.unit_price_inr != null ? [" ", h("span", {}, inr(j.unit_price_inr))] : null]
+        : (!b && j && j.unit_price_inr != null ? h("span", {}, inr(j.unit_price_inr)) : null)),
+      h("td", {class: "num c-month", "data-l": it.period_days && it.period_days !== 30 ? it.period_days + " days" : "Per month"}, money)));
     if (sub) {
       const notes = [...(it.checks || [])];
       if (it.per_day_assumed) notes.push("No dose given; the monthly figure assumes one a day.");
-      else if (it.per_day != null && it.monthly_saving_inr != null) notes.push(it.per_day + " a day \u00d7 30 days: " + inr(it.monthly_brand_inr) + " \u2192 " + inr(it.monthly_ja_inr) + ".");
+      else if (it.per_day != null && it.monthly_brand_inr != null) notes.push(fmtDay(it.per_day) + " \u00d7 " + it.period_days + " days" + (it.days ? " (the course you typed)" : "") + ": " + inr(it.monthly_brand_inr) + " \u2192 " + inr(it.monthly_ja_inr) + ".");
       tb.append(h("tr", {class: "sub"}, h("td", {}), h("td", {colspan: 5}, h("ul", {class: "notes"}, notes.map((n) => h("li", {}, n))))));
     }
   });
+  if ((d.skipped || []).length) tb.append(h("tr", {class: "sub"}, h("td", {}), h("td", {colspan: 5}, h("ul", {class: "notes"},
+    h("li", {}, "Skipped " + d.skipped.length + (d.skipped.length === 1 ? " line" : " lines") + " with no medicine name we can read (Latin letters) or over the 15-line limit: " + d.skipped.join(" \u00b7 "))))));
   const t = d.total || {}; const tot = $("#total"); tot.replaceChildren();
   if (t.monthly_brand_inr > 0) {
     const pct = Math.round(100 * t.monthly_saving_inr / t.monthly_brand_inr);
-    tot.append(h("span", {class: "lbl"}, "Each month, for the lines marked Same"), h("span", {class: "fig"}, h("span", {class: "strike"}, inr(t.monthly_brand_inr)), " \u2192 ", inr(t.monthly_ja_inr)),
+    const per = t.periods || [30];
+    const lbl = per.length === 1 && per[0] === 30 ? "Each month, for the lines marked Same" : "For the lines marked Same (30 days, or the course length you typed)";
+    tot.append(h("span", {class: "lbl"}, lbl), h("span", {class: "fig"}, h("span", {class: "strike"}, inr(t.monthly_brand_inr)), " \u2192 ", inr(t.monthly_ja_inr)),
       h("span", {class: "lbl"}, "You save"), h("span", {class: "big"}, inr(t.monthly_saving_inr) + " (" + pct + "%)"),
-      h("span", {class: "sm"}, "Brand prices are 1mg list prices from around 2023; Jan Aushadhi MRPs are current. Lines marked Check are not counted."));
+      h("span", {class: "sm"}, "Brand prices are 1mg list prices from around 2023; Jan Aushadhi MRPs are current. Lines marked Check, as-needed lines and lines where Jan Aushadhi is not cheaper are not counted."));
   } else { tot.append(h("span", {class: "sm"}, "No line has an exact Jan Aushadhi equivalent, so there is no saving to show.")); }
   $("#result-meta").textContent = (d.ms / 1000).toFixed(1) + " s \u00b7 " + d.mode + (d.cost_usd ? " \u00b7 $" + d.cost_usd.toFixed(4) + " model cost" : "");
   $("#trace").textContent = (d.trace || []).map((s) => JSON.stringify(s)).join("\n");
   $("#result").hidden = false;
 }
+
+function fmtDay(n) { if (n > 0 && n < 1) return "once a week"; return (Number.isInteger(n) ? n : n.toFixed(1)) + " a day"; }
+
+// keep the last typed result across reload and Back (this tab only; photos are never kept)
+try {
+  const s = JSON.parse(sessionStorage.getItem(SAVED) || "null");
+  if (s && s.d && Array.isArray(s.d.items)) { $("#rx-text").value = s.text; $("#example-note").textContent = ""; render(s.d); }
+} catch (_) {}

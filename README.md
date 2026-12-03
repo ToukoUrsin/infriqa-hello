@@ -5,6 +5,7 @@ Type or photograph an Indian prescription; SameSalt finds the Jan Aushadhi gener
 **Live on Infriqa:** https://infriqa-hello-dev.infriqa.ai · ops view: https://infriqa-hello-dev.infriqa.ai/ops (telemetry in managed Postgres)
 
 **Demo video (1:51):** https://youtu.be/BnDN4zRfSqE
+
 **Same image on Fly.io:** https://hk-infriqa-design-build-o.fly.dev · ops: https://hk-infriqa-design-build-o.fly.dev/ops (telemetry resets when the machine scales to zero)
 
 On either host, **Try a sample photo** runs the photo path on a synthetic printed prescription.

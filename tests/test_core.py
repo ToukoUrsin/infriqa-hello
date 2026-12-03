@@ -47,3 +47,36 @@ def test_flagship_rules_path():
     assert [i["status"] for i in r["items"]] == ["same", "same", "same"]
     assert r["items"][0]["ja"]["code"] == "34"
     assert r["total"]["monthly_saving_inr"] > 0
+
+
+def _rules(text):
+    os.environ["LLM_DISABLED"] = "1"
+    from app import agent, config
+    config.LLM_DISABLED = True
+    return agent.run(text=text, source="eval", use_cache=False)["items"]
+
+def test_plain_line_never_becomes_slow_release():
+    it = _rules("Glycomet 500 1-0-1")[0]
+    assert it["status"] in ("same", "check")
+    assert it["ja"]["code"] != "372" or it["status"] == "check"     # 372 = metformin prolonged release
+
+def test_name_typo_is_check_not_same():
+    assert _rules("Rozuvas 10")[0]["status"] != "same"
+
+def test_strength_in_composition_only():
+    it = _rules("Amlong 5 0-0-1")[0]
+    assert it["status"] == "same" and it["brand"]["name"] == "Amlong Tablet"
+
+def test_generic_name_maps_to_ja():
+    it = _rules("Atorvastatin 10 HS")[0]
+    assert it["status"] == "same" and it.get("generic") and it["brand"] is None
+
+def test_course_length_and_sos():
+    a, b = _rules("Azee 500 OD x 3 days\nCetzine 10 SOS")
+    assert a["period_days"] == 3 and a["monthly_brand_inr"] < 200
+    assert b.get("as_needed") and b.get("monthly_saving_inr") is None
+
+def test_dose_extras():
+    assert dose.parse("Thyronorm 50 mcg OD empty stomach")[0] == "Thyronorm 50 mcg"
+    assert dose.parse("Glycomet 500 1/2-0-1/2")[1] == 1.0
+    assert abs(dose.parse("Alendronate 70 once a week")[1] - 1 / 7) < 1e-3

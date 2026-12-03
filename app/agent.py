@@ -16,8 +16,11 @@ def read_photo(image_data_url: str, trace, usage):
     return [str(l)[:120] for l in lines][: config.MAX_LINES]
 
 def split_text(text: str):
-    parts = re.split(r"[\n;]+", text or "")
-    return [p.strip()[:120] for p in parts if re.search(r"[A-Za-z]{2,}", p or "")][: config.MAX_LINES]
+    """Returns (lines to match, skipped lines). A line without two Latin letters in a row has no brand name we can read."""
+    parts = [p.strip() for p in re.split(r"[\n;]+", text or "") if p.strip()]
+    keep = [p[:120] for p in parts if re.search(r"[A-Za-z]{2,}", p)]
+    skipped = [p[:60] for p in parts if not re.search(r"[A-Za-z]{2,}", p)]
+    return keep[: config.MAX_LINES], skipped + keep[config.MAX_LINES:]
 
 # ---------------------------------------------------------------- Resolver
 TOOLS = [
@@ -31,7 +34,7 @@ TOOLS = [
 SYSTEM = """You map lines of an Indian prescription to brand records. Each line names a branded medicine, often abbreviated or misspelt (e.g. 'T. Glycomet GP2' = 'Glycomet-GP 2 Tablet PR').
 Use search_brand (several calls are fine, e.g. other spellings) and then call answer exactly once.
 Each candidate has 'fit': coverage of the typed words, extra variant words in the brand name, and whether the dosage form agrees.
-Rules: choose only ids returned by search_brand. The strength and the variant letters (GP, MV, XR, LC, Plus, Forte, 40/20 ...) in the line must agree with the candidate's name; if no candidate agrees, answer brand_id null. Prefer tablets for tablet-like lines unless the line says syrup, injection, drops, cream etc. Never guess a strength. 'why' is under 12 words."""
+Rules: choose only ids returned by search_brand. If the line has no release word (SR, ER, XR, PR, CR, MR, XL) and a plain candidate fits as well, choose the plain one. The strength and the variant letters (GP, MV, XR, LC, Plus, Forte, 40/20 ...) in the line must agree with the candidate's name; if no candidate agrees, answer brand_id null. Prefer tablets for tablet-like lines unless the line says syrup, injection, drops, cream etc. Never guess a strength. 'why' is under 12 words."""
 
 def _acc(usage, u):
     usage["llm_calls"] += 1; usage["llm_ms"] += u["ms"]; usage["tok_in"] += u["tok_in"]; usage["tok_out"] += u["tok_out"]; usage["cost"] += u["cost"]
@@ -94,7 +97,7 @@ def resolve_rule(q):
     return None, f"unsure (closest: {top['name']})"
 
 def norm_key(q):
-    return re.sub(r"[^a-z0-9]+", " ", q.lower()).strip()
+    return "v3 " + re.sub(r"[^a-z0-9]+", " ", q.lower()).strip()     # v3: resolutions cached before the v3 guards are not reused
 
 # ---------------------------------------------------------------- Matcher + Checker + Pricer
 def unit_price(price, units):
@@ -126,6 +129,7 @@ def match(brand_id, per_day, days):
             res["checks"].append("No Jan Aushadhi product with these salts at this strength, form and release.")
     if code and not b["composition_complete"]:
         res["status"] = "check"
+        res["checks"] = [c for c in res["checks"] if not c.startswith("Same salts")]
         res["checks"].append("Our brand record lists two ingredients and may be cut short. Check the strip lists only: " + res["brand"]["composition"] + ".")
     if b["discontinued"]:
         res["checks"].append("This brand is marked discontinued in the brand dataset.")
@@ -135,11 +139,66 @@ def match(brand_id, per_day, days):
                      "unit_price_inr": unit_price(j["mrp"], j["units"]), "group": j["group_name"]}
         bu, ju = res["brand"]["unit_price_inr"], res["ja"]["unit_price_inr"]
         if bu and ju and b["unit"] == j["unit"] == "unit":
-            d = per_day if per_day is not None else 1
-            res["per_day"] = d; res["per_day_assumed"] = per_day is None
-            res["monthly_brand_inr"] = round(bu * d * 30, 2); res["monthly_ja_inr"] = round(ju * d * 30, 2)
-            res["monthly_saving_inr"] = round((bu - ju) * d * 30, 2)
-            res["saving_pct"] = round(100 * (bu - ju) / bu) if bu else None
+            price(res, bu, ju, per_day, days)
+    return res
+
+def price(res, bu, ju, per_day, days):
+    """Cost over the period: the course length when the line gives one ('x 5 days'), else 30 days.
+    'SOS' lines (as needed) and lines where Jan Aushadhi is not cheaper are shown but not added to the total."""
+    period = days if days else 30
+    res["period_days"] = period
+    if per_day == 0:
+        res["as_needed"] = True
+        res["checks"].append(f"Taken only when needed, so it is not in the total. Per tablet: {bu:.2f} \u2192 {ju:.2f} rupees.")
+        return
+    d = per_day if per_day is not None else 1
+    res["per_day"] = d; res["per_day_assumed"] = per_day is None
+    res["monthly_brand_inr"] = round(bu * d * period, 2); res["monthly_ja_inr"] = round(ju * d * period, 2)
+    if ju >= bu:
+        res["not_cheaper"] = True
+        res["checks"].append("The Jan Aushadhi price is not lower than this brand's list price, so this line is not in the total.")
+        return
+    res["monthly_saving_inr"] = round((bu - ju) * d * period, 2)
+    res["saving_pct"] = round(100 * (bu - ju) / bu) if bu else None
+
+REL_WORDS = {"sr", "er", "xr", "pr", "cr", "mr", "xl", "cd"}
+
+def guard(res, query):
+    """Checker rules applied to every resolution (model, cache or rules) before a line can be shown as Same.
+    1 name: the typed brand word must be the brand's own first word (else we say what we read it as).
+    2 variants: the brand name may not add variant words, and the line may not have words the brand lacks.
+    3 release: a plain line never becomes a modified-release product when a plain one of the same brand exists, and an SR line never a plain one."""
+    if res.get("status") != "same": return res
+    b = catalog.brand(res["brand"]["id"])
+    qt, _ = catalog.query_tokens(query)
+    nt = catalog.toks_of(b["name"])
+    f = catalog.fit_of(query, b) or {}
+    why = []
+    if qt and nt and qt[0] != nt[0]:
+        why.append(f"We read \u201c{qt[0]}\u201d as {b['name']}. If your strip shows a different name, this row is not your medicine.")
+    if f.get("extra_words"):
+        why.append(f"The brand record has \u201c{' '.join(f['extra_words'])}\u201d in its name, which you did not type. Check the strip.")
+    elif f.get("coverage", 1) < 0.999 and not why:
+        why.append(f"Part of what you typed is not in the brand name {b['name']}. Check the strip.")
+    typed_rel = [t for t in qt if t in REL_WORDS]
+    if b["release"] == "modified" and not typed_rel:
+        sib = catalog.plain_sibling(b)
+        if sib is not None:
+            why.append(f"{b['name']} is a slow-release product, and {sib['name']} is a plain one. You did not type SR/ER/XR, so check which one your strip is.")
+    if typed_rel and b["release"] == "plain":
+        why.append(f"You typed {typed_rel[0].upper()}, but {b['name']} is a plain-release product. Check the strip.")
+    if why:
+        res["status"] = "check"
+        res["checks"] = [c for c in res["checks"] if not c.startswith("Same salts")] + why
+    return res
+
+def match_generic(j, per_day, days):
+    """The line names salts and strengths, not a brand: the Jan Aushadhi product with exactly those is what the doctor wrote."""
+    res = {"generic": True, "status": "same", "brand": None,
+           "ja": {"code": j["drug_code"], "name": j["generic_name"], "pack": j["unit_size"], "mrp_inr": j["mrp"],
+                  "unit_price_inr": unit_price(j["mrp"], j["units"]), "group": j["group_name"]},
+           "checks": [f"You typed a generic name. Jan Aushadhi sells exactly these salts and strengths as a {'slow-release ' if j['release'] == 'modified' else ''}{j['form']}. "
+                      "No brand price, so no saving is shown."]}
     return res
 
 def run(text=None, image=None, strategy="prefetch", source="web", use_cache=True):
@@ -147,20 +206,26 @@ def run(text=None, image=None, strategy="prefetch", source="web", use_cache=True
     trace, usage = [], {"llm_calls": 0, "llm_ms": 0, "tok_in": 0, "tok_out": 0, "cost": 0.0}
     error = None; fallback = False; cache_hits = 0
     try:
+        skipped = []
         if image:
             raw = read_photo(image, trace, usage)
         else:
-            raw = split_text(text)
+            raw, skipped = split_text(text)
         parsed = [dose.parse(l) for l in raw]
         queries = [p[0] for p in parsed]
         resolved = {}
         todo = []
+        generic = {}
         for i, q in enumerate(queries):
+            g = catalog.ja_generic(q)
+            if g is not None:
+                generic[i] = g; continue
             hit = telemetry.cache_get(norm_key(q)) if use_cache else None
             if hit:
                 resolved[i] = (hit, "cached resolution"); cache_hits += 1
             else:
                 todo.append(i)
+        if generic: trace.append({"step": "generic_names", "lines": sorted(generic)})
         trace.append({"step": "cache", "hits": cache_hits, "misses": len(todo)})
         if todo:
             try:
@@ -177,15 +242,19 @@ def run(text=None, image=None, strategy="prefetch", source="web", use_cache=True
         for i, line in enumerate(raw):
             bid, why = resolved.get(i, (None, ""))
             it = {"line": line, "query": queries[i], "per_day": parsed[i][1], "days": parsed[i][2], "why": why}
-            if bid:
-                it.update(match(bid, parsed[i][1], parsed[i][2]))
+            if i in generic:
+                it.update(match_generic(generic[i], parsed[i][1], parsed[i][2])); it["why"] = "generic name: salts and strengths matched directly"
+            elif bid:
+                it.update(guard(match(bid, parsed[i][1], parsed[i][2]), queries[i]))
             else:
                 it["status"] = "unresolved"
             items.append(it)
-        total = {"monthly_brand_inr": round(sum(x.get("monthly_brand_inr", 0) for x in items if x["status"] == "same"), 2),
-                 "monthly_ja_inr": round(sum(x.get("monthly_ja_inr", 0) for x in items if x["status"] == "same"), 2)}
+        counted = [x for x in items if x["status"] == "same" and x.get("monthly_saving_inr") is not None]
+        total = {"monthly_brand_inr": round(sum(x["monthly_brand_inr"] for x in counted), 2),
+                 "monthly_ja_inr": round(sum(x["monthly_ja_inr"] for x in counted), 2),
+                 "periods": sorted({x["period_days"] for x in counted})}
         total["monthly_saving_inr"] = round(total["monthly_brand_inr"] - total["monthly_ja_inr"], 2)
-        out = {"id": rid, "items": items, "total": total}
+        out = {"id": rid, "items": items, "total": total, "skipped": skipped}
     except Exception as e:  # noqa: BLE001 — every failure is recorded and shown, never a stack trace
         error = type(e).__name__; out = {"id": rid, "items": [], "error": "Could not read this prescription. Try typing the lines."}
     ms = int((time.time() - t0) * 1000)
