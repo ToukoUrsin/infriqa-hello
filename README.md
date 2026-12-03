@@ -2,8 +2,10 @@
 
 Type or photograph an Indian prescription; SameSalt finds the Jan Aushadhi generic with the same salts, strength, form and release, and shows what you save per month.
 
-**Live:** https://hk-infriqa-design-build-o.fly.dev · ops view: https://hk-infriqa-design-build-o.fly.dev/ops
-**Also on Infriqa:** https://infriqa-hello-dev.infriqa.ai (same image; see [Built with Infriqa](#built-with-infriqa-vs-other-tools))
+**Live on Infriqa:** https://infriqa-hello-dev.infriqa.ai · ops view: https://infriqa-hello-dev.infriqa.ai/ops (telemetry in managed Postgres)
+**Same image on Fly.io:** https://hk-infriqa-design-build-o.fly.dev · ops: https://hk-infriqa-design-build-o.fly.dev/ops (telemetry resets when the machine scales to zero)
+
+On either host, **Try a sample photo** runs the photo path on a synthetic printed prescription.
 
 ![SameSalt](docs/screen.png)
 

@@ -11,6 +11,9 @@ function sum(el, s) { kv(el, [["Prescriptions", s.requests], ["Latency p50", ms(
 (async () => {
   const d = await (await fetch("/api/ops")).json();
   $("#ver").textContent = "version " + d.version;
+  if (d.telemetry_store === "sqlite") { const n = $("#store-note");
+    n.replaceChildren("This host (Fly.io) keeps telemetry in SQLite on the machine, so these counters restart whenever the machine scales to zero after idle. The Infriqa deployment of the same image keeps telemetry in managed Postgres: ",
+      h("a", {href: "https://infriqa-hello-dev.infriqa.ai/ops"}, "infriqa-hello-dev.infriqa.ai/ops"), "."); n.hidden = false; }
   sum($("#live"), d.live_24h); sum($("#all"), d.all_24h);
   const tb = $("#ver-t tbody"); tb.replaceChildren(...Object.entries(d.all_24h.by_version || {}).map(([k, v]) => h("tr", {}, h("td", {}, k), h("td", {class: "num"}, v.n), h("td", {class: "num"}, ms(v.p50_ms)), h("td", {class: "num"}, ms(v.p95_ms)))));
   const e = d.eval;

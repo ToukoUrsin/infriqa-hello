@@ -113,3 +113,5 @@ footer p{margin:0 0 8px}
 .lede.single{grid-template-columns:1fr}
 .chart-head .head-row{padding-top:18px;padding-bottom:12px}
 footer.wrap{max-width:none;margin:56px max(20px, calc((100% - 1040px) / 2)) 30px;padding:14px 0 0}
+button.linkish{border:0;background:none;color:var(--rubric);text-decoration:underline;text-underline-offset:.18em;padding:0 6px;min-height:42px}
+button.linkish:hover{background:none;text-decoration-thickness:2px}

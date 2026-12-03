@@ -19,6 +19,11 @@ $("#photo").addEventListener("change", async (e) => {
   $("#photo-img").src = photo; $("#photo-name").textContent = "Photo added: the agent reads the medicine lines from it instead of the text.";
   $("#photo-preview").classList.add("on");
 });
+$("#sample-photo").addEventListener("click", async () => {  // a synthetic printed prescription, so anyone can try the photo path
+  try { const b = await (await fetch("/static/sample-rx.jpg")).blob(); photo = await shrink(b); } catch (_) { return showError("Could not load the sample photo."); }
+  $("#photo-img").src = photo; $("#photo-name").textContent = "Sample photo added (synthetic): the agent reads the medicine lines from it instead of the text.";
+  $("#photo-preview").classList.add("on");
+});
 $("#photo-clear").addEventListener("click", () => { photo = null; $("#photo").value = ""; $("#photo-preview").classList.remove("on"); });
 
 function shrink(file) {  // longest side 1600 px, JPEG: keeps uploads small on mobile data
