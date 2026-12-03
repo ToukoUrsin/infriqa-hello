@@ -60,7 +60,7 @@ def match(body: MatchIn, request: Request):
     elif not (body.text or "").strip():
         return JSONResponse({"error": "Type at least one medicine."}, status_code=400)
     strategy = body.strategy if body.strategy in ("loop", "prefetch") else os.environ.get("LLM_STRATEGY", "prefetch")
-    source = body.source if body.source in ("web", "eval", "replay", "drill") else "web"
+    source = body.source if body.source in ("web", "eval", "replay", "drill", "canary") else "web"
     return agent.run(text=body.text, image=body.image, strategy=strategy, source=source, use_cache=source == "web")
 
 @app.get("/api/search")

@@ -1,1 +1,27 @@
-[]
+[
+ {
+  "when": "2026-12-03 (before v1)",
+  "what": "Diagnosis from eval failures: the resolver picked look-alike brands with an extra ingredient (a brand vs the same brand + 'Spas' or + 'M'). Search results now carry a fit score (word coverage, extra variant words, form) and the rules resolver refuses a pick with extra words.",
+  "effect": "Unsafe (shown as SAME with a wrong product) on the held-out set, v2: 0.7% (2 of 300 lines)."
+ },
+ {
+  "when": "2026-12-03 (before v1)",
+  "what": "Diagnosis: the LLM gateway returned 429 under replay load and those lines fell back to rules. Added one paced retry on 429 and a 30 req/min-aware replay.",
+  "effect": "LLM calls per prescription in replay: 2.03 (v1), 1.17 (v2)."
+ },
+ {
+  "when": "2026-12-03 v1",
+  "what": "Deployed v1: resolver agent runs a pure tool loop (model decides every search).",
+  "effect": "Held-out replay: 87.0% correct, p50 3237 ms, p95 3840 ms, $0.000589 per prescription, 2.03 LLM calls per prescription."
+ },
+ {
+  "when": "2026-12-03 v2",
+  "what": "Cost/latency fix: the first search_brand call for every line now runs before the model call and its results go into the first prompt (prefetch), so most prescriptions need one model round instead of two.",
+  "effect": "Held-out replay: p50 3237 -> 1782 ms (-44.9%), cost $0.000589 -> $0.000398 per prescription (-32.4%), accuracy 87.0% -> 88.0%."
+ },
+ {
+  "when": "2026-12-03 07:04-07:09 UTC",
+  "what": "Chaos drill: LLM switched off in production (LLM_DISABLED=1), held-out set replayed, switch restored, canary re-run.",
+  "effect": "Degraded mode stayed safe: 80.7% correct, unsafe 0.3%, p50 258 ms, $0. After restore the canary matched all three codes."
+ }
+]

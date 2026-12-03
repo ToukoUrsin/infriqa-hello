@@ -112,4 +112,4 @@ footer p{margin:0 0 8px}
 .brand a.home{color:inherit;text-decoration:none}
 .lede.single{grid-template-columns:1fr}
 .chart-head .head-row{padding-top:18px;padding-bottom:12px}
-footer.wrap{margin:56px auto 30px}
+footer.wrap{max-width:none;margin:56px max(20px, calc((100% - 1040px) / 2)) 30px;padding:14px 0 0}

@@ -1,0 +1,19 @@
+name: canary
+# Synthetic check of the live deployment every 6 hours: readiness, one known prescription end to end, latency budget.
+on:
+  schedule: [{cron: "17 */6 * * *"}]
+  workflow_dispatch:
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Readiness
+        run: curl -sf --retry 3 --retry-delay 5 -m 30 https://hk-infriqa-design-build-o.fly.dev/readyz
+      - name: Known prescription must match and stay under 15 s (includes a cold start: the machine scales to zero)
+        run: |
+          start=$(date +%s%N)
+          curl -sf -m 60 -X POST https://hk-infriqa-design-build-o.fly.dev/api/match -H 'content-type: application/json' \
+            -d '{"text":"Glycomet GP 2 1-0-1\nTelma 40 1-0-0\nRosuvas 10 0-0-1","source":"canary"}' > out.json
+          ms=$(( ($(date +%s%N) - start) / 1000000 )); echo "latency_ms=$ms"
+          python3 -c "import json; d=json.load(open('out.json')); s=[i['status'] for i in d['items']]; c=[i['ja']['code'] for i in d['items']]; print(d['mode'], s, c); assert s==['same']*3 and c==['34','300','759'], d"
+          test $ms -lt 15000

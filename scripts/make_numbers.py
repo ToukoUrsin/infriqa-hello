@@ -1,0 +1,58 @@
+"""Write numbers.json from the eval result files and the built catalogue. Every number in the README, /ops and the video comes from here.
+Run: python3 scripts/make_numbers.py   (after eval/run.py has written eval/results/*.json and data/catalog.sqlite exists)"""
+import json, os, sqlite3, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+R = lambda f: json.load(open(os.path.join(ROOT, "eval", "results", f)))["summary"]
+
+def row(label, f, version=None):
+    s = R(f); o = s.get("ops") or {}
+    return {"method": label, "file": "eval/results/" + f, "version": version, "n": s["n"], "correct_pct": s["correct_pct"], "unsafe_pct": s["unsafe_pct"],
+            "unsafe_n": s["unsafe_n"], "found_when_exists_pct": s["found_when_exists_pct"], "cost_per_prescription_usd": o.get("cost_per_prescription_usd", round(o["cost_usd_total"] / (s["n"] / 5), 6) if o.get("cost_usd_total") is not None else None),
+            "p50_ms": o.get("p50_ms"), "p95_ms": o.get("p95_ms"), "llm_calls_per_prescription": o.get("llm_calls_per_prescription")}
+
+test = [row("B1: fuzzy salt-name search of the JA list", "test_b1.json"),
+        row("B2: LLM alone, whole JA list in the prompt (gpt-6-luna)", "test_b2.json"),
+        row("SameSalt, rules only (LLM off, in-process, no network)", "test_rules.json"),
+        row("SameSalt v1 live: tool loop", "test_live_v1.json", "v1"),
+        row("SameSalt v2 live: prefetch (current)", "test_live_v2.json", "v2"),
+        row("Drill: v2 live with LLM switched off", "test_drill_llm_off.json", "v2")]
+dev = [row("B1", "b1.json"), row("B2", "b2.json"), row("Rules only", "rules.json"),
+       row("v1 live: tool loop", "live_v1_loop.json", "v1"), row("v2 live: prefetch", "live_v2_prefetch.json", "v2")]
+g = {r["file"].split("/")[-1]: r for r in test}
+v1, v2, off = g["test_live_v1.json"], g["test_live_v2.json"], g["test_drill_llm_off.json"]
+pct = lambda a, b: round(100 * (b - a) / a, 1)
+
+db = sqlite3.connect(os.path.join(ROOT, "data", "catalog.sqlite"))
+q = lambda s: db.execute(s).fetchone()[0]
+cat = {"ja_products": q("select count(*) from ja_product"), "ja_products_with_key": q("select count(*) from ja_product where match_key is not null and match_key!=''"),
+       "brands": q("select count(*) from brand"), "brands_same_ja": q("select count(*) from brand where ja_code is not null"),
+       "brands_check_only": q("select count(*) from brand where ja_code is null and near_code is not null"),
+       "brands_composition_complete": q("select count(*) from brand where composition_complete=1")}
+
+from app import agent, config
+config.LLM_DISABLED = True
+flag_text = open(os.path.join(ROOT, "app", "static", "index.html")).read().split('<textarea')[1].split('>', 1)[1].split('</textarea>')[0]
+import html
+res = agent.run(text=html.unescape(flag_text), strategy="prefetch", source="eval", use_cache=False)
+flag = {"lines": [{"line": i.get("line"), "status": i["status"], "ja_code": (i.get("ja") or {}).get("code")} for i in res["items"]], "total": res["total"]}
+
+out = {"description": "Held-out test set: 300 synthetic, noisy typed prescription lines (60 prescriptions of 5 lines), brands disjoint from the dev set. Gold labels: Claude Opus 5.5 given the full Jan Aushadhi list, blind to every method. correct = recommended JA code is a gold code, or nothing recommended and gold has none. unsafe = shown as SAME with a wrong code. found = SAME/CHECK with a gold code when gold has one. Latency and cost measured against the deployed app (Fly.io, sin) including network from Helsinki.",
+       "rows": test, "dev_rows": dev,
+       "v1_to_v2": {"p50_ms": [v1["p50_ms"], v2["p50_ms"], pct(v1["p50_ms"], v2["p50_ms"])], "p95_ms": [v1["p95_ms"], v2["p95_ms"], pct(v1["p95_ms"], v2["p95_ms"])],
+                    "cost_per_prescription_usd": [v1["cost_per_prescription_usd"], v2["cost_per_prescription_usd"], pct(v1["cost_per_prescription_usd"], v2["cost_per_prescription_usd"])],
+                    "llm_calls_per_prescription": [v1["llm_calls_per_prescription"], v2["llm_calls_per_prescription"]], "correct_pct": [v1["correct_pct"], v2["correct_pct"]]},
+       "drill_llm_off": {"correct_pct": off["correct_pct"], "unsafe_pct": off["unsafe_pct"], "p50_ms": off["p50_ms"], "cost_per_prescription_usd": 0.0},
+       "catalog": cat, "flagship": flag}
+json.dump(out, open(os.path.join(ROOT, "numbers.json"), "w"), indent=1)
+
+d = R("live_v1_loop.json")  # dev-set replay right after the v1 deploy
+log = [
+ {"when": "2026-12-03 (before v1)", "what": "Diagnosis from eval failures: the resolver picked look-alike brands with an extra ingredient (a brand vs the same brand + 'Spas' or + 'M'). Search results now carry a fit score (word coverage, extra variant words, form) and the rules resolver refuses a pick with extra words.", "effect": "Unsafe (shown as SAME with a wrong product) on the held-out set, v2: %s%% (%d of %d lines)." % (v2["unsafe_pct"], v2["unsafe_n"], v2["n"])},
+ {"when": "2026-12-03 (before v1)", "what": "Diagnosis: the LLM gateway returned 429 under replay load and those lines fell back to rules. Added one paced retry on 429 and a 30 req/min-aware replay.", "effect": "LLM calls per prescription in replay: %s (v1), %s (v2)." % (v1["llm_calls_per_prescription"], v2["llm_calls_per_prescription"])},
+ {"when": "2026-12-03 v1", "what": "Deployed v1: resolver agent runs a pure tool loop (model decides every search).", "effect": "Held-out replay: %s%% correct, p50 %d ms, p95 %d ms, $%s per prescription, %s LLM calls per prescription." % (v1["correct_pct"], v1["p50_ms"], v1["p95_ms"], v1["cost_per_prescription_usd"], v1["llm_calls_per_prescription"])},
+ {"when": "2026-12-03 v2", "what": "Cost/latency fix: the first search_brand call for every line now runs before the model call and its results go into the first prompt (prefetch), so most prescriptions need one model round instead of two.", "effect": "Held-out replay: p50 %d -> %d ms (%s%%), cost $%s -> $%s per prescription (%s%%), accuracy %s%% -> %s%%." % (v1["p50_ms"], v2["p50_ms"], out["v1_to_v2"]["p50_ms"][2], v1["cost_per_prescription_usd"], v2["cost_per_prescription_usd"], out["v1_to_v2"]["cost_per_prescription_usd"][2], v1["correct_pct"], v2["correct_pct"])},
+ {"when": "2026-12-03 07:04-07:09 UTC", "what": "Chaos drill: LLM switched off in production (LLM_DISABLED=1), held-out set replayed, switch restored, canary re-run.", "effect": "Degraded mode stayed safe: %s%% correct, unsafe %s%%, p50 %d ms, $0. After restore the canary matched all three codes." % (off["correct_pct"], off["unsafe_pct"], off["p50_ms"])},
+]
+json.dump(log, open(os.path.join(ROOT, "app", "static", "changelog.json"), "w"), indent=1)
+print(json.dumps({k: out[k] for k in ("v1_to_v2", "drill_llm_off", "catalog", "flagship")}, indent=1))
