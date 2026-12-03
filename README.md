@@ -118,14 +118,14 @@ The same repository and Dockerfile also run on Infriqa: **https://infriqa-hello-
 | Stage | What Infriqa did | Evidence |
 |---|---|---|
 | Design | Studio's Orchestrator read the GitHub repo and drew the architecture: SameSalt Backend (Python / FastAPI) reading a PostgreSQL database. It also generated Terraform files and a deploy checklist. Those files were not used. | [studio_architecture.png](docs/infriqa/studio_architecture.png) |
-| Build | Infriqa Managed built the repo's own Dockerfile in Azure Container Registry and deployed it to Azure Container Apps (eastus) on the Free plan. Rebuild is the redeploy path. | [build_logs.png](docs/infriqa/build_logs.png) |
-| Operate | Infriqa injects a managed Postgres `DATABASE_URL`, so on Infriqa the telemetry behind `/ops` is stored in Postgres and survives restarts. The LLM key, base URL and strategy are set in Infriqa's Config & Integrations secrets. App Intelligence and the overview page are used for health and findings. | [overview.png](docs/infriqa/overview.png), [app_intelligence.png](docs/infriqa/app_intelligence.png) |
+| Build | Infriqa Managed built the repo's own Dockerfile in Azure Container Registry and deployed it to Azure Container Apps (eastus) on the Free plan. Its deploy report says it "auto-fixed container build config" on its side; the repo was not changed. Redeploys go through Rebuild or the deploy API. | [build_logs.png](docs/infriqa/build_logs.png) |
+| Operate | Infriqa injects a managed Postgres `DATABASE_URL`, so on Infriqa the telemetry behind `/ops` is stored in Postgres and survived a redeploy (checked: 61 replayed prescriptions still counted after the new container started). The LLM key, base URL and strategy are set in Infriqa's Config & Integrations secrets. App Intelligence and the overview page are used for health and findings. | [overview.png](docs/infriqa/overview.png), [app_intelligence.png](docs/infriqa/app_intelligence.png) |
 
 The held-out test was replayed against the Infriqa deployment as well: 87.7% correct, 0.3% unsafe, p50 1999 ms, $0.000393 per prescription. That is within noise of the Fly.io run (`numbers.json`, last row).
 
 Notes from using it, kept as they happened:
 - The app is named `infriqa-hello` because the Free plan allows one active managed app. I first deployed a test app under that name and could not delete it: there is no delete button, and the delete endpoint returned a server error. So the test app's repo, `ToukoUrsin/infriqa-hello`, is now a mirror of this repository, and the app was rebuilt from it.
-- App Intelligence detected the stack as Node.js and listed `NODE_ENV` and `PORT` as missing secrets. The app is Python, and those findings don't apply. Its "plaintext secret" finding is about the `DATABASE_URL` that Infriqa injects itself.
+- App Intelligence detected the stack as Node.js and listed `NODE_ENV` and `PORT` as missing secrets. The app is Python, and those findings don't apply. After that scan, deploys were refused until both had values, so `NODE_ENV=production` (unused) and `PORT=8080` (what the Dockerfile listens on) are set. Its "plaintext secret" finding is about the `DATABASE_URL` that Infriqa injects itself.
 - Infriqa's runtime log stream says it is "not available in this release", so runtime monitoring relies on the app's own `/ops`, `/metrics` and the canary.
 - Fly.io is still the primary host for the measurements, because the v1 → v2 comparison and the chaos drill were run there first.
 
