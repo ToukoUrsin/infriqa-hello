@@ -101,7 +101,10 @@ The eval sets are rebuilt with `eval/make_set.py` (seeds 7 and 11) and labelled 
 - `/ops` shows live p50/p95, error and fallback rates, cost per prescription, per-version latency, the bundled eval table and the change log.
 - `/metrics` (Prometheus text) and `/readyz` (the catalogue and telemetry store answer, and the LLM is configured).
 - CI ([ci.yml](.github/workflows/ci.yml)) builds the catalogue, runs the tests and fails if rules-only accuracy drops below 78% or unsafe rises above 1.5% on the dev set.
-- A canary ([canary.yml](.github/workflows/canary.yml)) runs every 6 h against both hosts: readiness plus a known prescription that must return three exact codes in under 15 s, cold start included.
+- A canary ([canary.yml](.github/workflows/canary.yml), every 6 h, and [scripts/canary.sh](scripts/canary.sh) for by hand) checks both hosts: readiness plus a known prescription that must return three exact codes in under 15 s, cold start included.
+- **GitHub Actions is blocked on this account by a billing lock**, so neither workflow has run on GitHub. I ran the same steps by hand on 3 Dec 2026:
+  - CI steps at 08:19 UTC: 6 tests passed; rules-only dev accuracy 83.7%, unsafe 0.3%; gate passed.
+  - Canary at 08:18 UTC: both hosts passed (Fly.io 1,662 ms, Infriqa 1,760 ms, three exact codes each).
 - The change log of diagnoses and fixes, with measured effects: [app/static/changelog.json](app/static/changelog.json), also shown on `/ops`.
 
 **Security and cost**
@@ -137,7 +140,7 @@ Notes from using it, kept as they happened:
 | Runtime model | gpt-6-luna through an OpenAI-compatible gateway with a spend cap |
 | Second host, same image | Infriqa Managed (Azure Container Apps, eastus), managed Postgres for telemetry |
 | Primary hosting used for the measurements | Fly.io (Singapore), one shared-cpu-1x 512 MB machine, scales to zero |
-| CI and canary | GitHub Actions |
+| CI and canary | GitHub Actions workflows (blocked by an account billing lock; run by hand, see Operate) |
 
 ## What is real, synthetic or simulated
 
