@@ -1,5 +1,7 @@
 name: ci
-on: [push, pull_request]
+# Push and pull_request triggers are off while GitHub Actions is blocked on this account by a billing lock (every run failed
+# before starting). The same steps run in scripts/release.sh before each deploy; turn the triggers back on when Actions works.
+on: [workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-latest

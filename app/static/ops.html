@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SameSalt: live operations</title>
-<link rel="stylesheet" href="/static/style.css?v=20261203d">
+<link rel="stylesheet" href="/static/style.css?v=20261203e">
 <link rel="icon" href="data:,">
 </head>
 <body class="ops">
@@ -18,6 +18,8 @@
     <p>Real numbers from this deployment, read from the telemetry store on every page load. Nothing here is typed in by hand except the dated change log.</p></div>
   </div>
   <p class="note" id="store-note" hidden></p>
+  <h2>Service objectives (web page, last 24 hours)</h2>
+  <table class="chart" id="slo"><thead><tr><th>Objective</th><th class="num">Now</th><th>Status</th></tr></thead><tbody></tbody></table>
   <h2>Requests from the web page, last 24 hours</h2>
   <dl class="kv" id="live"></dl>
   <h2>All traffic, last 24 hours (web page, eval replays, drills, canary)</h2>
@@ -25,14 +27,14 @@
   <h2>Accuracy of the deployed matcher</h2>
   <p class="note" id="eval-note"></p>
   <table class="chart" id="eval"><thead><tr><th>Method</th><th class="num">Correct</th><th class="num">Unsafe</th><th class="num">Found when one exists</th><th class="num">Cost / prescription</th><th class="num">p50</th></tr></thead><tbody></tbody></table>
-  <h2>By version and strategy (24 h)</h2>
-  <table class="chart" id="ver-t"><thead><tr><th>Version / strategy</th><th class="num">Requests</th><th class="num">p50</th><th class="num">p95</th></tr></thead><tbody></tbody></table>
+  <h2>By version, strategy and source (24 h)</h2>
+  <table class="chart" id="ver-t"><thead><tr><th>Version / strategy / source</th><th class="num">Requests</th><th class="num">p50</th><th class="num">p95</th><th class="num">Fallback</th><th class="num">Cost / prescription</th></tr></thead><tbody></tbody></table>
   <h2>Change log</h2>
   <table class="chart" id="log"><thead><tr><th>When (UTC)</th><th>What changed</th><th>Measured effect</th></tr></thead><tbody></tbody></table>
   <h2>Runtime</h2>
   <dl class="kv" id="rt"></dl>
 </main>
 <footer class="wrap"><div><h3>How these are computed</h3><p>Latency is server time per prescription. Cost is the model's token usage priced at list price. Accuracy is the eval in the repository, replayed against this deployment.</p></div><div></div><div><h3>Source</h3><p><a href="https://github.com/ToukoUrsin/samesalt">github.com/ToukoUrsin/samesalt</a></p></div></footer>
-<script src="/static/ops.js?v=20261203d" defer></script>
+<script src="/static/ops.js?v=20261203e" defer></script>
 </body>
 </html>

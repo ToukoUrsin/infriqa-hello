@@ -34,6 +34,7 @@ def parse(line: str):
     if pre:
         p = pre.group(1).lower()[0]
         s = s[pre.end():] + " " + {"t": "tablet", "c": "capsule", "s": "syrup", "i": "injection"}[p]
+    s = re.sub(r"\b\d+\s*(units?|u)\b", " ", s, flags=re.I)          # insulin dose in units is a dose, not a strength
     s = re.sub(r"\b(after|before|with)\s+(food|meals?|breakfast|dinner|lunch|milk|water)\b|\b(on\s+)?empty\s+stomach\b|\bat\s+(night|bedtime)\b"
                r"|\b(daily|morning|night|evening|bedtime|continue|cont)\b|\bif\s+needed\b|\bas\s+needed\b|\bprn\b", " ", s, flags=re.I)
     return re.sub(r"\s+", " ", s).strip(" ,;-"), per_day, days

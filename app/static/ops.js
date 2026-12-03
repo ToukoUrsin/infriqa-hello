@@ -15,7 +15,16 @@ function sum(el, s) { kv(el, [["Prescriptions", s.requests], ["Latency p50", ms(
     n.replaceChildren("This host (Fly.io) keeps telemetry in SQLite on the machine, so these counters restart whenever the machine scales to zero after idle. The Infriqa deployment of the same image keeps telemetry in managed Postgres: ",
       h("a", {href: "https://infriqa-hello-dev.infriqa.ai/ops"}, "infriqa-hello-dev.infriqa.ai/ops"), "."); n.hidden = false; }
   sum($("#live"), d.live_24h); sum($("#all"), d.all_24h);
-  const tb = $("#ver-t tbody"); tb.replaceChildren(...Object.entries(d.all_24h.by_version || {}).map(([k, v]) => h("tr", {}, h("td", {}, k), h("td", {class: "num"}, v.n), h("td", {class: "num"}, ms(v.p50_ms)), h("td", {class: "num"}, ms(v.p95_ms)))));
+  const tb = $("#ver-t tbody"); tb.replaceChildren(...Object.entries(d.all_24h.by_version || {}).map(([k, v]) => h("tr", {}, h("td", {}, k), h("td", {class: "num"}, v.n), h("td", {class: "num"}, ms(v.p50_ms)), h("td", {class: "num"}, ms(v.p95_ms)),
+    h("td", {class: "num"}, pc(v.fallback_rate)), h("td", {class: "num"}, usd(v.cost_per_prescription_usd)))));
+  // service objectives for real users (web traffic, 24 h); the runbook in the README says what to do on a breach
+  const L = d.live_24h, slo = [
+    ["p95 latency under 6 s", L.p95_ms, L.p95_ms != null && L.p95_ms < 6000, ms(L.p95_ms)],
+    ["Errors under 2%", L.error_rate, L.error_rate != null && L.error_rate < 0.02, pc(L.error_rate)],
+    ["Fallback to rules under 5%", L.fallback_rate, L.fallback_rate != null && L.fallback_rate < 0.05, pc(L.fallback_rate)],
+    ["Model cost under $0.002 / prescription", L.cost_per_prescription_usd, L.cost_per_prescription_usd != null && L.cost_per_prescription_usd < 0.002, usd(L.cost_per_prescription_usd)]];
+  $("#slo tbody").replaceChildren(...slo.map(([name, v, ok, shown]) => h("tr", {}, h("td", {}, name), h("td", {class: "num"}, shown),
+    h("td", {}, h("span", {class: "stamp " + (v == null ? "none" : ok ? "same" : "check")}, v == null ? "no traffic" : ok ? "OK" : "Breach")))));
   const e = d.eval;
   if (e) {
     $("#eval-note").textContent = e.description || "";
