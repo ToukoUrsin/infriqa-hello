@@ -43,5 +43,10 @@
   "when": "2026-12-03 10:27-10:49 UTC",
   "what": "Chaos drill on Infriqa: redeployed with LLM_DISABLED=1 through Infriqa's deploy API, replayed the held-out set, redeployed. Finding: Infriqa keeps environment variables from earlier deploys, so the restore deploy left the model off. Fixed by scripts/release.sh, which now sets LLM_DISABLED=0 on every deploy, and by the canary, which now fails when the answer came from the fallback path.",
   "effect": "Degraded mode stayed safe: 80.3% correct, unsafe 0.3%, p50 599 ms, $0. Release v3 at 10:49 UTC: canary PASS on both hosts, model path back on (ops/releases.jsonl)."
+ },
+ {
+  "when": "2026-12-03 v3.1 (11:43 UTC)",
+  "what": "Fixes from an outside review: PPI tablets are gastro-resistant on the Jan Aushadhi side too (Nexpro 40 was CHECK with a backwards note); metoprolol succinate ER 47.5 mg is matched as the 50 mg it is labelled equivalent to (Met XL 50); the dose parser reads 'Stamlo 5 - 1-0-0' as one a day (was six), 'AC' and 'half tab'; a misspelt salt name ('Metfromin') goes to the generic path as CHECK; narrow-therapeutic-index medicines (warfarin, levothyroxine, phenytoin...) are CHECK; the error objective no longer counts unreadable photos; replay, drill and canary tags need a key, so web traffic cannot be relabelled; the objectives use this version's web traffic only. The app reported its version as v3 during the replay below (the image default was not bumped; fixed in the next release).",
+  "effect": "Held-out replay on Infriqa: 88.0% correct, 0.3% unsafe, found 84.7%, p50 2174 ms, $0.000425 per prescription. Rules only: 80.3% correct, 0.3% unsafe."
  }
 ]

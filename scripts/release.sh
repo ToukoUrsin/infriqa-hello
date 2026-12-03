@@ -7,7 +7,7 @@
 # own Rebuild button calls the same endpoint).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION=${1:?usage: scripts/release.sh v3}
+export VERSION=${1:?usage: scripts/release.sh v3}
 STARTED=$(date -u +%FT%TZ)
 
 python -m pytest -q tests
@@ -18,7 +18,7 @@ echo "gate passed: rules-only correct/unsafe % = $GATE"
 # Infriqa Managed (primary): POST the deploy, then poll until the pipeline reports COMPLETED.
 # Infriqa keeps env vars from earlier deploys, so the drill switch is reset explicitly (LLM_DISABLED=0).
 # OPS_KEY (from the environment) lets replays, drills and the canary tag their traffic; without it every request counts as web traffic.
-BODY=$(python -I -c 'import json,os; print(json.dumps({"projectName":"infriqa-hello","environment":"dev","planId":"host_free","plan_id":"host_free","envVars":{"NODE_ENV":"production","PORT":"8080","LLM_DISABLED":"0","OPS_KEY":os.environ["OPS_KEY"]}}))')
+BODY=$(python -I -c 'import json,os; print(json.dumps({"projectName":"infriqa-hello","environment":"dev","planId":"host_free","plan_id":"host_free","envVars":{"NODE_ENV":"production","PORT":"8080","LLM_DISABLED":"0","OPS_KEY":os.environ["OPS_KEY"],"APP_VERSION":os.environ["VERSION"]}}))')
 CORR=$(curl -fsS -X POST https://infriqa.ai/api/deploy-infriqa -H "Authorization: Bearer $INFRIQA_TOKEN" -H 'Content-Type: application/json' \
   -d "$BODY" \
   | python -I -c "import json,sys; print(json.load(sys.stdin)['correlation_id'])")

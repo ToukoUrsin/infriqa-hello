@@ -58,6 +58,20 @@
    "llm_calls_per_prescription": 0.0
   },
   {
+   "method": "SameSalt v3.1, rules only (LLM off, in-process, no network)",
+   "file": "eval/results/test_rules_v3_1.json",
+   "version": "v3.1",
+   "n": 300,
+   "correct_pct": 80.3,
+   "unsafe_pct": 0.3,
+   "unsafe_n": 1,
+   "found_when_exists_pct": 74.4,
+   "cost_per_prescription_usd": 0.0,
+   "p50_ms": 427,
+   "p95_ms": 628,
+   "llm_calls_per_prescription": 0.0
+  },
+  {
    "method": "v1 on Fly.io: tool loop",
    "file": "eval/results/test_live_v1.json",
    "version": "v1",
@@ -128,7 +142,7 @@
    "llm_calls_per_prescription": 2.08
   },
   {
-   "method": "v3 on Infriqa: prefetch (current, primary host)",
+   "method": "v3 on Infriqa: prefetch",
    "file": "eval/results/test_live_v3_infriqa.json",
    "version": "v3",
    "n": 300,
@@ -154,6 +168,20 @@
    "p50_ms": 599,
    "p95_ms": 1003,
    "llm_calls_per_prescription": 0.0
+  },
+  {
+   "method": "v3.1 on Infriqa: prefetch (current, primary host)",
+   "file": "eval/results/test_live_v3_1_infriqa.json",
+   "version": "v3.1",
+   "n": 300,
+   "correct_pct": 88.0,
+   "unsafe_pct": 0.3,
+   "unsafe_n": 1,
+   "found_when_exists_pct": 84.7,
+   "cost_per_prescription_usd": 0.000425,
+   "p50_ms": 2174,
+   "p95_ms": 4032,
+   "llm_calls_per_prescription": 1.22
   }
  ],
  "dev_rows": [
@@ -260,15 +288,15 @@
   "cost_per_prescription_usd": 0.0
  },
  "current": {
-  "correct_pct": 87.7,
+  "correct_pct": 88.0,
   "unsafe_pct": 0.3,
   "unsafe_n": 1,
   "n": 300,
-  "found_when_exists_pct": 84.2,
-  "p50_ms": 2138,
-  "p95_ms": 4447,
-  "cost_per_prescription_usd": 0.000427,
-  "llm_calls_per_prescription": 1.23
+  "found_when_exists_pct": 84.7,
+  "p50_ms": 2174,
+  "p95_ms": 4032,
+  "cost_per_prescription_usd": 0.000425,
+  "llm_calls_per_prescription": 1.22
  },
  "loop_vs_prefetch_infriqa": {
   "p50_ms": [
@@ -319,9 +347,10 @@
  "catalog": {
   "ja_products": 2453,
   "ja_products_with_key": 1727,
+  "ja_distinct_keys": 1693,
   "brands": 253973,
-  "brands_same_ja": 151529,
-  "brands_check_only": 1245,
+  "brands_same_ja": 152104,
+  "brands_check_only": 933,
   "brands_composition_complete": 144078
  },
  "flagship": {

@@ -15,23 +15,27 @@ test = [row("B1: fuzzy salt-name search of the JA list", "test_b1.json"),
         row("B2: LLM alone, whole JA list in the prompt (gpt-6-luna)", "test_b2.json"),
         row("SameSalt v2, rules only (LLM off, in-process, no network)", "test_rules.json", "v2"),
         row("SameSalt v3, rules only (LLM off, in-process, no network)", "test_rules_v3.json", "v3"),
+        row("SameSalt v3.1, rules only (LLM off, in-process, no network)", "test_rules_v3_1.json", "v3.1"),
         row("v1 on Fly.io: tool loop", "test_live_v1.json", "v1"),
         row("v2 on Fly.io: prefetch", "test_live_v2.json", "v2"),
         row("Drill, v2 on Fly.io: LLM switched off", "test_drill_llm_off.json", "v2"),
         row("v2 on Infriqa: prefetch", "test_live_v2_infriqa.json", "v2"),
         row("v3 on Infriqa: tool loop", "test_live_v3_loop_infriqa.json", "v3"),
-        row("v3 on Infriqa: prefetch (current, primary host)", "test_live_v3_infriqa.json", "v3"),
-        row("Drill, v3 on Infriqa: LLM switched off", "test_drill_infriqa.json", "v3")]
+        row("v3 on Infriqa: prefetch", "test_live_v3_infriqa.json", "v3"),
+        row("Drill, v3 on Infriqa: LLM switched off", "test_drill_infriqa.json", "v3"),
+        row("v3.1 on Infriqa: prefetch (current, primary host)", "test_live_v3_1_infriqa.json", "v3.1")]
 dev = [row("B1", "b1.json"), row("B2", "b2.json"), row("Rules only", "rules.json"),
        row("v1 live: tool loop", "live_v1_loop.json", "v1"), row("v2 live: prefetch", "live_v2_prefetch.json", "v2")]
 g = {r["file"].split("/")[-1]: r for r in test}
 v1, v2, off = g["test_live_v1.json"], g["test_live_v2.json"], g["test_drill_llm_off.json"]
 v3, v3l, off3, r2, r3 = g["test_live_v3_infriqa.json"], g["test_live_v3_loop_infriqa.json"], g["test_drill_infriqa.json"], g["test_rules.json"], g["test_rules_v3.json"]
+v31, r31 = g["test_live_v3_1_infriqa.json"], g["test_rules_v3_1.json"]
 pct = lambda a, b: round(100 * (b - a) / a, 1)
 
 db = sqlite3.connect(os.path.join(ROOT, "data", "catalog.sqlite"))
 q = lambda s: db.execute(s).fetchone()[0]
 cat = {"ja_products": q("select count(*) from ja_product"), "ja_products_with_key": q("select count(*) from ja_product where match_key is not null and match_key!=''"),
+       "ja_distinct_keys": q("select count(distinct match_key) from ja_product where match_key is not null and match_key!=''"),
        "brands": q("select count(*) from brand"), "brands_same_ja": q("select count(*) from brand where ja_code is not null"),
        "brands_check_only": q("select count(*) from brand where ja_code is null and near_code is not null"),
        "brands_composition_complete": q("select count(*) from brand where composition_complete=1")}
@@ -49,7 +53,7 @@ out = {"description": "Held-out test set: 300 synthetic, noisy typed prescriptio
                     "cost_per_prescription_usd": [v1["cost_per_prescription_usd"], v2["cost_per_prescription_usd"], pct(v1["cost_per_prescription_usd"], v2["cost_per_prescription_usd"])],
                     "llm_calls_per_prescription": [v1["llm_calls_per_prescription"], v2["llm_calls_per_prescription"]], "correct_pct": [v1["correct_pct"], v2["correct_pct"]]},
        "drill_llm_off": {"correct_pct": off["correct_pct"], "unsafe_pct": off["unsafe_pct"], "p50_ms": off["p50_ms"], "cost_per_prescription_usd": 0.0},
-       "current": {k: v3[k] for k in ("correct_pct", "unsafe_pct", "unsafe_n", "n", "found_when_exists_pct", "p50_ms", "p95_ms", "cost_per_prescription_usd", "llm_calls_per_prescription")},
+       "current": {k: v31[k] for k in ("correct_pct", "unsafe_pct", "unsafe_n", "n", "found_when_exists_pct", "p50_ms", "p95_ms", "cost_per_prescription_usd", "llm_calls_per_prescription")},
        "loop_vs_prefetch_infriqa": {"p50_ms": [v3l["p50_ms"], v3["p50_ms"], pct(v3l["p50_ms"], v3["p50_ms"])], "p95_ms": [v3l["p95_ms"], v3["p95_ms"], pct(v3l["p95_ms"], v3["p95_ms"])],
                     "cost_per_prescription_usd": [v3l["cost_per_prescription_usd"], v3["cost_per_prescription_usd"], pct(v3l["cost_per_prescription_usd"], v3["cost_per_prescription_usd"])],
                     "llm_calls_per_prescription": [v3l["llm_calls_per_prescription"], v3["llm_calls_per_prescription"]], "correct_pct": [v3l["correct_pct"], v3["correct_pct"]]},
@@ -69,6 +73,7 @@ log = [
  {"when": "2026-12-03 v3", "what": "Fixes from a fresh-tester pass: a guard (Checker) turns SAME into CHECK when the typed first word is not the brand's, when the brand has words the line lacks, or when the release type (SR, ER, CR...) differs from what was typed; strengths are read from the composition when the brand name has no number; generic-name lines (a salt and strength, no brand) map straight to the JA product; course length (x 5 days) and SOS lines are priced for the course, not a 30-day month; the rate limit keys on the edge IP, not X-Forwarded-For.", "effect": "Rules-only on the held-out set: correct %s%% -> %s%%, found %s%% -> %s%%, unsafe %s%% -> %s%%. The fixed cases are rare in the synthetic set; each has a unit test (tests/test_core.py)." % (r2["correct_pct"], r3["correct_pct"], r2["found_when_exists_pct"], r3["found_when_exists_pct"], r2["unsafe_pct"], r3["unsafe_pct"])},
  {"when": "2026-12-03 v3 on Infriqa", "what": "Re-measured the v1 -> v2 optimisation on the primary host: same v3 image on Infriqa, resolver strategy switched between the tool loop and prefetch, held-out set replayed for each.", "effect": "Prefetch vs loop: p50 %d -> %d ms (%s%%), cost $%s -> $%s per prescription (%s%%), %s -> %s model calls per prescription, correct %s%% -> %s%%." % (v3l["p50_ms"], v3["p50_ms"], out["loop_vs_prefetch_infriqa"]["p50_ms"][2], v3l["cost_per_prescription_usd"], v3["cost_per_prescription_usd"], out["loop_vs_prefetch_infriqa"]["cost_per_prescription_usd"][2], v3l["llm_calls_per_prescription"], v3["llm_calls_per_prescription"], v3l["correct_pct"], v3["correct_pct"])},
  {"when": "2026-12-03 10:27-10:49 UTC", "what": "Chaos drill on Infriqa: redeployed with LLM_DISABLED=1 through Infriqa's deploy API, replayed the held-out set, redeployed. Finding: Infriqa keeps environment variables from earlier deploys, so the restore deploy left the model off. Fixed by scripts/release.sh, which now sets LLM_DISABLED=0 on every deploy, and by the canary, which now fails when the answer came from the fallback path.", "effect": "Degraded mode stayed safe: %s%% correct, unsafe %s%%, p50 %d ms, $0. Release v3 at 10:49 UTC: canary PASS on both hosts, model path back on (ops/releases.jsonl)." % (off3["correct_pct"], off3["unsafe_pct"], off3["p50_ms"])},
+ {"when": "2026-12-03 v3.1 (11:43 UTC)", "what": "Fixes from an outside review: PPI tablets are gastro-resistant on the Jan Aushadhi side too (Nexpro 40 was CHECK with a backwards note); metoprolol succinate ER 47.5 mg is matched as the 50 mg it is labelled equivalent to (Met XL 50); the dose parser reads 'Stamlo 5 - 1-0-0' as one a day (was six), 'AC' and 'half tab'; a misspelt salt name ('Metfromin') goes to the generic path as CHECK; narrow-therapeutic-index medicines (warfarin, levothyroxine, phenytoin...) are CHECK; the error objective no longer counts unreadable photos; replay, drill and canary tags need a key, so web traffic cannot be relabelled; the objectives use this version's web traffic only. The app reported its version as v3 during the replay below (the image default was not bumped; fixed in the next release).", "effect": "Held-out replay on Infriqa: %s%% correct, %s%% unsafe, found %s%%, p50 %d ms, $%s per prescription. Rules only: %s%% correct, %s%% unsafe." % (v31["correct_pct"], v31["unsafe_pct"], v31["found_when_exists_pct"], v31["p50_ms"], v31["cost_per_prescription_usd"], r31["correct_pct"], r31["unsafe_pct"])},
 ]
 json.dump(log, open(os.path.join(ROOT, "app", "static", "changelog.json"), "w"), indent=1)
 print(json.dumps({k: out[k] for k in ("v1_to_v2", "drill_llm_off", "catalog", "flagship")}, indent=1))
