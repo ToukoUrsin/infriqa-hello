@@ -23,5 +23,10 @@
   "when": "2026-12-03 07:04-07:09 UTC",
   "what": "Chaos drill: LLM switched off in production (LLM_DISABLED=1), held-out set replayed, switch restored, canary re-run.",
   "effect": "Degraded mode stayed safe: 80.7% correct, unsafe 0.3%, p50 258 ms, $0. After restore the canary matched all three codes."
+ },
+ {
+  "when": "2026-12-03 07:33",
+  "what": "Second deployment of the same v2 image on Infriqa Managed (Azure Container Apps, eastus), with Infriqa's managed Postgres as the telemetry store. Held-out test replayed against it.",
+  "effect": "Correct 87.7%, unsafe 0.3%, p50 1999 ms, $0.000393 per prescription, against 88.0% / 0.7% / 1782 ms on Fly.io."
  }
 ]

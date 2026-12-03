@@ -3,7 +3,7 @@
 Type or photograph an Indian prescription; SameSalt finds the Jan Aushadhi generic with the same salts, strength, form and release, and shows what you save per month.
 
 **Live:** https://hk-infriqa-design-build-o.fly.dev · ops view: https://hk-infriqa-design-build-o.fly.dev/ops
-**Also on Infriqa:** INFRIQA_URL
+**Also on Infriqa:** https://infriqa-hello-dev.infriqa.ai (same image; see [Built with Infriqa](#built-with-infriqa-vs-other-tools))
 
 ![SameSalt](docs/screen.png)
 
@@ -39,10 +39,11 @@ The gold labels come from Claude Opus 5.5, given the full Jan Aushadhi list and 
 |---|---|---|---|---|---|
 | B1: fuzzy salt-name search of the JA list | 41% | 59% | 57.2% | — | — |
 | B2: LLM alone, whole JA list in the prompt (gpt-6-luna) | 45.7% | 11.3% | 32.1% | — | $0.000233 |
-| SameSalt, rules only (LLM off, in-process, no network) | 80.7% | 0.3% | 74.9% | 298 ms | $0. |
+| SameSalt, rules only (LLM off, in-process, no network) | 80.7% | 0.3% | 74.9% | 298 ms | $0 |
 | SameSalt v1 live: tool loop | 87% | 0.3% | 83.3% | 3237 ms | $0.000589 |
 | SameSalt v2 live: prefetch (current) | 88% | 0.7% | 84.2% | 1782 ms | $0.000398 |
-| Drill: v2 live with LLM switched off | 80.7% | 0.3% | 74.9% | 258 ms | $0. |
+| Drill: v2 live with LLM switched off | 80.7% | 0.3% | 74.9% | 258 ms | $0 |
+| Same v2 image on Infriqa Managed (Azure, eastus) | 87.7% | 0.3% | 84.2% | 1999 ms | $0.000393 |
 
 ¹ Unsafe: a product shown as SAME that is not a gold match. This is the number that matters most.
 
@@ -54,7 +55,7 @@ The gold labels come from Claude Opus 5.5, given the full Jan Aushadhi list and 
   - accuracy 87% → 88%
 - **Chaos drill:** with the LLM switched off in production, the app fell back to the rules resolver. It stayed up at 80.7% correct and 0.3% unsafe, with p50 258 ms and $0 model cost.
 
-Latency was measured against the deployed app from Helsinki, so it includes the network. Cost is what the LLM gateway booked; it varies with the provider's prompt-cache hits.
+Latency was measured against the deployed apps from Helsinki, so it includes the network. Cost is what the LLM gateway booked; it varies with the provider's prompt-cache hits.
 
 ### Reproduce
 
@@ -100,7 +101,7 @@ The eval sets are rebuilt with `eval/make_set.py` (seeds 7 and 11) and labelled 
 - `/ops` shows live p50/p95, error and fallback rates, cost per prescription, per-version latency, the bundled eval table and the change log.
 - `/metrics` (Prometheus text) and `/readyz` (the catalogue and telemetry store answer, and the LLM is configured).
 - CI ([ci.yml](.github/workflows/ci.yml)) builds the catalogue, runs the tests and fails if rules-only accuracy drops below 78% or unsafe rises above 1.5% on the dev set.
-- A canary ([canary.yml](.github/workflows/canary.yml)) runs every 6 h: readiness plus a known prescription that must return three exact codes in under 15 s, cold start included.
+- A canary ([canary.yml](.github/workflows/canary.yml)) runs every 6 h against both hosts: readiness plus a known prescription that must return three exact codes in under 15 s, cold start included.
 - The change log of diagnoses and fixes, with measured effects: [app/static/changelog.json](app/static/changelog.json), also shown on `/ops`.
 
 **Security and cost**
@@ -112,13 +113,28 @@ The eval sets are rebuilt with `eval/make_set.py` (seeds 7 and 11) and labelled 
 
 ## Built with Infriqa vs other tools
 
-INFRIQA_SECTION
+The same repository and Dockerfile also run on Infriqa: **https://infriqa-hello-dev.infriqa.ai** (`/ops` and `/readyz` work there too).
+
+| Stage | What Infriqa did | Evidence |
+|---|---|---|
+| Design | Studio's Orchestrator read the GitHub repo and drew the architecture: SameSalt Backend (Python / FastAPI) reading a PostgreSQL database. It also generated Terraform files and a deploy checklist. Those files were not used. | [studio_architecture.png](docs/infriqa/studio_architecture.png) |
+| Build | Infriqa Managed built the repo's own Dockerfile in Azure Container Registry and deployed it to Azure Container Apps (eastus) on the Free plan. Rebuild is the redeploy path. | [build_logs.png](docs/infriqa/build_logs.png) |
+| Operate | Infriqa injects a managed Postgres `DATABASE_URL`, so on Infriqa the telemetry behind `/ops` is stored in Postgres and survives restarts. The LLM key, base URL and strategy are set in Infriqa's Config & Integrations secrets. App Intelligence and the overview page are used for health and findings. | [overview.png](docs/infriqa/overview.png), [app_intelligence.png](docs/infriqa/app_intelligence.png) |
+
+The held-out test was replayed against the Infriqa deployment as well: 87.7% correct, 0.3% unsafe, p50 1999 ms, $0.000393 per prescription. That is within noise of the Fly.io run (`numbers.json`, last row).
+
+Notes from using it, kept as they happened:
+- The app is named `infriqa-hello` because the Free plan allows one active managed app. I first deployed a test app under that name and could not delete it: there is no delete button, and the delete endpoint returned a server error. So the test app's repo, `ToukoUrsin/infriqa-hello`, is now a mirror of this repository, and the app was rebuilt from it.
+- App Intelligence detected the stack as Node.js and listed `NODE_ENV` and `PORT` as missing secrets. The app is Python, and those findings don't apply. Its "plaintext secret" finding is about the `DATABASE_URL` that Infriqa injects itself.
+- Infriqa's runtime log stream says it is "not available in this release", so runtime monitoring relies on the app's own `/ops`, `/metrics` and the canary.
+- Fly.io is still the primary host for the measurements, because the v1 → v2 comparison and the chaos drill were run there first.
 
 | Part | Tool |
 |---|---|
 | App code, pipeline, eval, UI | Written in this repo with AI coding agents (Claude) |
 | Build-time structuring and gold labels | Claude Opus 5.5 |
 | Runtime model | gpt-6-luna through an OpenAI-compatible gateway with a spend cap |
+| Second host, same image | Infriqa Managed (Azure Container Apps, eastus), managed Postgres for telemetry |
 | Primary hosting used for the measurements | Fly.io (Singapore), one shared-cpu-1x 512 MB machine, scales to zero |
 | CI and canary | GitHub Actions |
 

@@ -1,5 +1,5 @@
 {
- "description": "Held-out test set: 300 synthetic, noisy typed prescription lines (60 prescriptions of 5 lines), brands disjoint from the dev set. Gold labels: Claude Opus 5.5 given the full Jan Aushadhi list, blind to every method. correct = recommended JA code is a gold code, or nothing recommended and gold has none. unsafe = shown as SAME with a wrong code. found = SAME/CHECK with a gold code when gold has one. Latency and cost measured against the deployed app (Fly.io, sin) including network from Helsinki.",
+ "description": "Held-out test set: 300 synthetic, noisy typed prescription lines (60 prescriptions of 5 lines), brands disjoint from the dev set. Gold labels: Claude Opus 5.5 given the full Jan Aushadhi list, blind to every method. correct = recommended JA code is a gold code, or nothing recommended and gold has none. unsafe = shown as SAME with a wrong code. found = SAME/CHECK with a gold code when gold has one. Latency and cost measured against the deployed app (Fly.io, sin; the Infriqa row: Infriqa Managed on Azure eastus) including network from Helsinki.",
  "rows": [
   {
    "method": "B1: fuzzy salt-name search of the JA list",
@@ -84,6 +84,20 @@
    "p50_ms": 258,
    "p95_ms": 391,
    "llm_calls_per_prescription": 0.0
+  },
+  {
+   "method": "Same v2 image on Infriqa Managed (Azure, eastus)",
+   "file": "eval/results/test_live_v2_infriqa.json",
+   "version": "v2",
+   "n": 300,
+   "correct_pct": 87.7,
+   "unsafe_pct": 0.3,
+   "unsafe_n": 1,
+   "found_when_exists_pct": 84.2,
+   "cost_per_prescription_usd": 0.000393,
+   "p50_ms": 1999,
+   "p95_ms": 3456,
+   "llm_calls_per_prescription": 1.13
   }
  ],
  "dev_rows": [
