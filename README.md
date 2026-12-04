@@ -75,7 +75,7 @@ The test set has 300 synthetic, noisy typed lines, grouped into 60 prescriptions
 
 Latency was measured from Helsinki against the deployed apps, so it includes the network (Infriqa runs in Azure eastus, Fly.io in Singapore). Cost is what the LLM gateway booked; it varies with the provider's prompt-cache hits.
 
-The demo video was recorded on v2 and shows the Fly.io v1 → v2 numbers; they are still the Fly.io rows above.
+The demo video was re-recorded on the live v3.2 app on 4 Dec 2026. It quotes the v3.1 replay on Infriqa (88% correct, 0.3% unsafe) and, for the prefetch change and the first drill, the Fly.io v1 → v2 rows above.
 
 ### Reproduce
 
